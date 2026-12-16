@@ -8,4 +8,5 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Solution scaffold: `CraftSharingProtocol` SDK and `CraftSharingProtocol.Mcp` tool projects (placeholders), three test projects, central package management and CI on Ubuntu, Windows and macOS.
 - Vendored CSP 0.19.0 spec (schemas, OpenRPC, conformance corpus) with `tools/sync-spec.sh` and a weekly upstream watch.
+- Strict JSON reader (`StrictJson`) and RFC 8785 canonical JSON (`CanonicalJson`) with SHA-256 digests; the JSON `parse_object`, `canonical_json` and `index_digest` conformance cases now run.
 - Conformance runner that loads all 475 official cases and reports unsupported operations as skipped.
