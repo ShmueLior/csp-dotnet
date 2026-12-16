@@ -14,3 +14,5 @@ static CraftSharingProtocol.Yaml.Frontmatter.Split(System.ReadOnlyMemory<byte> d
 CraftSharingProtocol.Yaml.FrontmatterSplit
 CraftSharingProtocol.Yaml.FrontmatterSplit.Body.get -> System.ReadOnlyMemory<byte>
 CraftSharingProtocol.Yaml.FrontmatterSplit.Frontmatter.get -> System.ReadOnlyMemory<byte>
+static CraftSharingProtocol.Yaml.Frontmatter.ParseMapping(System.ReadOnlySpan<byte> yaml) -> System.Text.Json.Nodes.JsonObject!
+static CraftSharingProtocol.Yaml.Frontmatter.ParseMapping(System.ReadOnlySpan<byte> yaml, int maxBytes) -> System.Text.Json.Nodes.JsonObject!

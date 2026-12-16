@@ -1,4 +1,6 @@
 using System.Text;
+using System.Text.Json.Nodes;
+using YamlDotNet.Core;
 
 namespace CraftSharingProtocol.Yaml;
 
@@ -76,6 +78,59 @@ public static class Frontmatter
         }
 
         throw new FormatException("CRAFT.md frontmatter has no closing '---' line.");
+    }
+
+    /// <summary>
+    /// Parses frontmatter bytes as one strict YAML 1.2.2 mapping with the Core schema, limited to <see cref="MaxBytes"/>.
+    /// </summary>
+    /// <param name="yaml">The UTF-8 frontmatter bytes, without delimiter lines.</param>
+    /// <returns>The mapping in the JSON data model.</returns>
+    /// <exception cref="FormatException">The bytes are not a strict frontmatter mapping.</exception>
+    public static JsonObject ParseMapping(ReadOnlySpan<byte> yaml) => ParseMapping(yaml, MaxBytes);
+
+    /// <summary>
+    /// Parses frontmatter bytes as one strict YAML 1.2.2 mapping with the Core schema.
+    /// </summary>
+    /// <remarks>
+    /// Directives, anchors, aliases, explicit tags, <c>&lt;&lt;</c> merge keys, keys that are not plain strings,
+    /// duplicate keys and multiple documents are rejected. Plain scalars resolve to null, booleans and numbers
+    /// only in their YAML 1.2.2 Core schema spellings; every other scalar is a string.
+    /// </remarks>
+    /// <param name="yaml">The UTF-8 frontmatter bytes, without delimiter lines.</param>
+    /// <param name="maxBytes">The largest accepted input, checked before parsing.</param>
+    /// <returns>The mapping in the JSON data model.</returns>
+    /// <exception cref="FormatException">The bytes are not a strict frontmatter mapping.</exception>
+    public static JsonObject ParseMapping(ReadOnlySpan<byte> yaml, int maxBytes)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(maxBytes);
+        if (yaml.Length > maxBytes)
+        {
+            throw new FormatException($"The frontmatter exceeds {maxBytes} bytes.");
+        }
+
+        if (yaml.StartsWith("\uFEFF"u8))
+        {
+            throw new FormatException("The frontmatter must not start with a byte order mark.");
+        }
+
+        string text;
+        try
+        {
+            text = s_strictUtf8.GetString(yaml);
+        }
+        catch (DecoderFallbackException ex)
+        {
+            throw new FormatException("The frontmatter is not valid UTF-8.", ex);
+        }
+
+        try
+        {
+            return FrontmatterReader.Read(text);
+        }
+        catch (YamlException ex)
+        {
+            throw new FormatException("The frontmatter is not valid YAML: " + ex.Message, ex);
+        }
     }
 
     private static int OpeningLineLength(ReadOnlySpan<byte> bytes)
