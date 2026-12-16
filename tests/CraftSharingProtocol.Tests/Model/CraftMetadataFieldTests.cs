@@ -68,6 +68,7 @@ public sealed class CraftMetadataFieldTests
         Assert.Equal("https://funding.example.com/alice", Assert.Single(metadata.Funding).Url);
         Assert.Equal("csp+https://example.com/alice/store#craft_48m7ma64yc8zsag09zsd2xr2gf", Assert.Single(metadata.RelatedCrafts).Value);
         Assert.Equal("Use a structured interview.", metadata.Extensions["acme.com/rubric"].Value);
+        Assert.Equal(["references/results.json"], metadata.EvidenceFilePaths);
         Assert.Equal("cli", metadata.Provenance[0].Environment.ClientName);
         Assert.Equal("0.14.0", metadata.Provenance[0].Environment.ClientVersion);
     }

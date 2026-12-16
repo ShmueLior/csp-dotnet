@@ -399,3 +399,4 @@ CraftSharingProtocol.Model.Preference.Key.get -> string!
 CraftSharingProtocol.Model.ProvenanceEvent.Environment.get -> CraftSharingProtocol.Model.MetadataEnvironment!
 static CraftSharingProtocol.Model.CraftMetadata.ParsePublished(System.Text.Json.Nodes.JsonObject! json) -> CraftSharingProtocol.Model.CraftMetadata!
 static CraftSharingProtocol.Model.CraftMetadata.TryParsePublished(System.Text.Json.Nodes.JsonObject! json, out CraftSharingProtocol.Model.CraftMetadata? result, out System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> bool
+CraftSharingProtocol.Model.CraftMetadata.EvidenceFilePaths.get -> System.Collections.Generic.IReadOnlyList<string!>!

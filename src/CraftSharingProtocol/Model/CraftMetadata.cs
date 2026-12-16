@@ -93,6 +93,13 @@ public sealed class CraftMetadata
     /// <summary>Supporting sources, observations and validation results selected for this revision. Empty when absent.</summary>
     public IReadOnlyList<EvidenceEntry> Evidence { get; }
 
+    /// <summary>
+    /// The distinct <c>file</c> evidence reference paths, in order. Each must name a manifest-listed file of the owning
+    /// revision: metadata alone cannot decide that, so the revision verifier checks the membership.
+    /// </summary>
+    public IReadOnlyList<string> EvidenceFilePaths =>
+        [.. Evidence.SelectMany(e => e.References).Where(r => r.Type == "file").Select(r => r.Value).Distinct(StringComparer.Ordinal)];
+
     /// <summary>Support destinations for the creator. Empty when absent.</summary>
     public IReadOnlyList<FundingLink> Funding { get; }
 
