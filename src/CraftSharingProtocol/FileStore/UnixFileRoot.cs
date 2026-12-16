@@ -66,7 +66,7 @@ internal sealed class UnixFileRoot : SafeFileRoot
             }
 
             byte[] bytes = ReadAll(file, before.Size, path, maxBytes);
-            if (Fstat(file, path) != before)
+            if (Fstat(file, path) is var after && (after.Inode, after.Size, after.MtimeSec, after.MtimeNsec) != (before.Inode, before.Size, before.MtimeSec, before.MtimeNsec))
             {
                 throw Changed(path);
             }
