@@ -124,6 +124,26 @@ internal sealed class ResourceReader
         return null;
     }
 
+    /// <summary>A finite JSON number of at least <paramref name="min"/>.</summary>
+    public double? AsNumber(JsonNode? node, string pointer, string rule, double min)
+    {
+        if (node is JsonValue value && value.GetValueKind() == JsonValueKind.Number
+            && double.TryParse(value.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var number)
+            && double.IsFinite(number))
+        {
+            if (number >= min)
+            {
+                return number;
+            }
+
+            Fail(rule, pointer, $"Must be at least {min.ToString(CultureInfo.InvariantCulture)}.");
+            return null;
+        }
+
+        Fail(rule, pointer, "Must be a finite number.");
+        return null;
+    }
+
     /// <summary>A string member that passes <paramref name="check"/>.</summary>
     public string? GetString(JsonObject obj, string name, string parent, string rule, bool required = true, Func<string, bool>? check = null, string? expected = null)
     {
@@ -167,6 +187,8 @@ internal sealed class ResourceReader
 
     public RevisionDigest? GetDigest(JsonObject obj, string name, string parent, string rule, bool required = true) =>
         GetString(obj, name, parent, rule, required) is { } s ? Typed<RevisionDigest>(s, RevisionDigest.TryParse(s, out var d), d, Pointer(parent, name), rule, "'sha256:' followed by 64 lowercase hex digits") : null;
+
+    public static string ItemPointer(string pointer, int index) => pointer + "/" + index.ToString(CultureInfo.InvariantCulture);
 
     public string? GetUserUri(JsonObject obj, string name, string parent, string rule, bool required = true) =>
         GetString(obj, name, parent, rule, required) is { } s ? CheckString(s, Pointer(parent, name), Rules.UserUri, Lexical.IsUserUri, "a UserUri such as example.com/alice") : null;

@@ -16,6 +16,17 @@ internal static class Rules
     public const string Provenance = "data-model.md#provenance";
     public const string Environment = "data-model.md#environment";
     public const string Tags = "data-model.md#tags";
+    public const string Effort = "data-model.md#effort";
+    public const string RelatedCrafts = "data-model.md#related-crafts";
+    public const string Funding = "data-model.md#funding";
+    public const string Preferences = "data-model.md#preferences";
+    public const string Evidence = "data-model.md#evidence";
+    public const string EvidenceReferences = "data-model.md#evidence-references";
+    public const string AgentSessionReferences = "data-model.md#agent-session-references";
+    public const string EvidenceHistory = "data-model.md#craft-evidence-history";
+    public const string Extensions = "data-model.md#extensions";
+    public const string Audience = "data-model.md#audience";
+    public const string Publication = "data-model.md#publication-boundaries";
     public const string StoreMetadata = "data-model.md#store-metadata";
     public const string CraftIndex = "data-model.md#craft-index";
     public const string CraftTombstone = "data-model.md#craft-tombstone";

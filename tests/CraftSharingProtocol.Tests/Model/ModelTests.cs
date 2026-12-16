@@ -349,7 +349,7 @@ public sealed class ModelTests
     }
 
     [Fact]
-    public void CraftMetadata_ParsesTheSupportedSubsetAndKeepsUnknownKeys()
+    public void CraftMetadata_ParsesAndKeepsUnknownKeys()
     {
         var metadata = CraftMetadata.Parse(Parse(Metadata));
 
@@ -368,12 +368,8 @@ public sealed class ModelTests
     }
 
     [Theory]
-    [InlineData("""{"preferences": []}""", "data-model.md#preferences", "/preferences")]
-    [InlineData("""{"effort": {}}""", "data-model.md#effort", "/effort")]
     [InlineData("""{"evidence": []}""", "data-model.md#evidence", "/evidence")]
     [InlineData("""{"funding": []}""", "data-model.md#funding", "/funding")]
-    [InlineData("""{"related_crafts": []}""", "data-model.md#related-crafts", "/related_crafts")]
-    [InlineData("""{"extensions": {}}""", "data-model.md#extensions", "/extensions")]
     [InlineData("""{"kinds": []}""", "data-model.md#kinds", "/kinds")]
     [InlineData("""{"kinds": ["recipe"]}""", "data-model.md#kinds", "/kinds/0")]
     [InlineData("""{"kinds": ["note", "note"]}""", "data-model.md#kinds", "/kinds")]
@@ -385,7 +381,7 @@ public sealed class ModelTests
     [InlineData("""{"exclusion_contexts": [""]}""", "data-model.md#applicability-and-exclusion-contexts", "/exclusion_contexts/0")]
     [InlineData("""{"tags": ["a", "a"]}""", "data-model.md#tags", "/tags")]
     [InlineData("""{"provenance": []}""", "data-model.md#provenance", "/provenance")]
-    public void CraftMetadata_FailsClosedWithRuleAndPointer(string patch, string rule, string jsonPointer)
+    public void CraftMetadata_ReportsViolationsWithRuleAndPointer(string patch, string rule, string jsonPointer)
     {
         var json = Patch(Metadata, patch);
 
@@ -406,8 +402,6 @@ public sealed class ModelTests
     [InlineData(0, "environment", "{\"csp.client.name\": \"cli\"}", "/provenance/0/environment/csp.client.version")]
     [InlineData(0, "environment", "{\"csp.client.name\": \"\", \"csp.client.version\": \"1\"}", "/provenance/0/environment/csp.client.name")]
     [InlineData(0, "environment", "{\"csp.client.name\": \"cli\", \"csp.client.version\": \"1\", \"os.type\": 1}", "/provenance/0/environment/os.type")]
-    [InlineData(0, "environment", "{\"csp.client.name\": \"cli\", \"csp.client.version\": \"1\", \"x\": \"\"}", "/provenance/0/environment/x")]
-    [InlineData(0, "environment", "{\"csp.client.name\": \"cli\", \"csp.client.version\": \"1\", \"x\": []}", "/provenance/0/environment/x")]
     [InlineData(0, "environment", "{\"csp.client.name\": \"cli\", \"csp.client.version\": \"1\", \"x\": [1, \"a\"]}", "/provenance/0/environment/x")]
     [InlineData(0, "environment", "{\"csp.client.name\": \"cli\", \"csp.client.version\": \"1\", \"x\": null}", "/provenance/0/environment/x")]
     public void CraftMetadata_ValidatesProvenance(int index, string member, string valueJson, string jsonPointer)
