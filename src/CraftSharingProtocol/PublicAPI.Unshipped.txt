@@ -8,3 +8,13 @@ const CraftSharingProtocol.Json.StrictJson.MaxDepth = 64 -> int
 static CraftSharingProtocol.Json.CanonicalJson.Serialize(System.Text.Json.Nodes.JsonNode? value) -> byte[]!
 static CraftSharingProtocol.Json.CanonicalJson.Sha256Digest(System.Text.Json.Nodes.JsonNode? value) -> string!
 static CraftSharingProtocol.Json.StrictJson.ParseObject(System.ReadOnlySpan<byte> utf8, int maxBytes) -> System.Text.Json.Nodes.JsonObject!
+CraftSharingProtocol.Yaml.Frontmatter
+const CraftSharingProtocol.Yaml.Frontmatter.MaxBytes = 65536 -> int
+static CraftSharingProtocol.Yaml.Frontmatter.Split(System.ReadOnlyMemory<byte> document) -> CraftSharingProtocol.Yaml.FrontmatterSplit!
+CraftSharingProtocol.Yaml.FrontmatterSplit
+CraftSharingProtocol.Yaml.FrontmatterSplit.Body.get -> System.ReadOnlyMemory<byte>
+CraftSharingProtocol.Yaml.FrontmatterSplit.Frontmatter.get -> System.ReadOnlyMemory<byte>
+static CraftSharingProtocol.Yaml.Frontmatter.ParseMapping(System.ReadOnlySpan<byte> yaml) -> System.Text.Json.Nodes.JsonObject!
+static CraftSharingProtocol.Yaml.Frontmatter.ParseMapping(System.ReadOnlySpan<byte> yaml, int maxBytes) -> System.Text.Json.Nodes.JsonObject!
+CraftSharingProtocol.Yaml.CanonicalCraftDocument
+static CraftSharingProtocol.Yaml.CanonicalCraftDocument.Encode(System.Text.Json.Nodes.JsonObject! metadata, string! body) -> byte[]!
