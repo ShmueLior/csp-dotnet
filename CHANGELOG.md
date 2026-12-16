@@ -9,3 +9,4 @@ All notable changes to this project are documented here. The format follows [Kee
 - Solution scaffold: `CraftSharingProtocol` SDK and `CraftSharingProtocol.Mcp` tool projects (placeholders), three test projects, central package management and CI on Ubuntu, Windows and macOS.
 - Vendored CSP 0.19.0 spec (schemas, OpenRPC, conformance corpus) with `tools/sync-spec.sh` and a weekly upstream watch.
 - Conformance runner that loads all 475 official cases and reports unsupported operations as skipped.
+- Internal safe file access layer (`FileStore`) for local `csp+file` stores: no-follow, handle-relative opens on Linux, macOS and Windows, with type, link count, size and root containment checked on the opened file (data-model 7.1.1).
