@@ -400,3 +400,83 @@ CraftSharingProtocol.Model.ProvenanceEvent.Environment.get -> CraftSharingProtoc
 static CraftSharingProtocol.Model.CraftMetadata.ParsePublished(System.Text.Json.Nodes.JsonObject! json) -> CraftSharingProtocol.Model.CraftMetadata!
 static CraftSharingProtocol.Model.CraftMetadata.TryParsePublished(System.Text.Json.Nodes.JsonObject! json, out CraftSharingProtocol.Model.CraftMetadata? result, out System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> bool
 CraftSharingProtocol.Model.CraftMetadata.EvidenceFilePaths.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Transport.AlreadyExistsException
+CraftSharingProtocol.Transport.DeletedException
+CraftSharingProtocol.Transport.InvalidParameterException
+CraftSharingProtocol.Transport.InvalidStoredDataException
+CraftSharingProtocol.Transport.InvalidSubmissionException
+CraftSharingProtocol.Transport.JsonRpcConnection
+CraftSharingProtocol.Transport.JsonRpcConnection.DisposeAsync() -> System.Threading.Tasks.ValueTask
+CraftSharingProtocol.Transport.JsonRpcConnection.InvokeAsync(string! method, System.Text.Json.Nodes.JsonNode? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.Nodes.JsonNode?>!
+CraftSharingProtocol.Transport.JsonRpcConnection.JsonRpcConnection(CraftSharingProtocol.Transport.StdioTransport! transport) -> void
+CraftSharingProtocol.Transport.JsonRpcErrorException
+CraftSharingProtocol.Transport.JsonRpcErrorException.Code.get -> int
+CraftSharingProtocol.Transport.JsonRpcErrorException.ErrorData.get -> System.Text.Json.Nodes.JsonNode?
+CraftSharingProtocol.Transport.JsonRpcErrorException.ErrorName.get -> string!
+CraftSharingProtocol.Transport.JsonRpcErrorException.RpcMessage.get -> string!
+CraftSharingProtocol.Transport.JsonRpcInternalErrorException
+CraftSharingProtocol.Transport.JsonRpcInvalidRequestException
+CraftSharingProtocol.Transport.JsonRpcMethodNotFoundException
+CraftSharingProtocol.Transport.JsonRpcParseErrorException
+CraftSharingProtocol.Transport.JsonRpcProtocolException
+CraftSharingProtocol.Transport.NotFoundException
+CraftSharingProtocol.Transport.PermissionDeniedException
+CraftSharingProtocol.Transport.PreconditionFailedException
+CraftSharingProtocol.Transport.ReadOnlyException
+CraftSharingProtocol.Transport.RevokedException
+CraftSharingProtocol.Transport.StdioTransport
+CraftSharingProtocol.Transport.StdioTransport.DisposeAsync() -> System.Threading.Tasks.ValueTask
+CraftSharingProtocol.Transport.StdioTransport.ExitCode.get -> int?
+CraftSharingProtocol.Transport.StdioTransport.MaxMessageBytes.get -> int
+CraftSharingProtocol.Transport.StdioTransport.ReceiveAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<byte[]!>
+CraftSharingProtocol.Transport.StdioTransport.SendAsync(System.ReadOnlyMemory<byte> message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+CraftSharingProtocol.Transport.StdioTransport.StderrTail.get -> string!
+CraftSharingProtocol.Transport.StdioTransportOptions
+CraftSharingProtocol.Transport.StdioTransportOptions.Arguments.get -> System.Collections.Generic.IList<string!>!
+CraftSharingProtocol.Transport.StdioTransportOptions.Environment.get -> System.Collections.Generic.IDictionary<string!, string?>!
+CraftSharingProtocol.Transport.StdioTransportOptions.FileName.get -> string!
+CraftSharingProtocol.Transport.StdioTransportOptions.MaxMessageBytes.get -> int
+CraftSharingProtocol.Transport.StdioTransportOptions.MaxMessageBytes.set -> void
+CraftSharingProtocol.Transport.StdioTransportOptions.StderrTailBytes.get -> int
+CraftSharingProtocol.Transport.StdioTransportOptions.StderrTailBytes.set -> void
+CraftSharingProtocol.Transport.StdioTransportOptions.StdioTransportOptions(string! fileName) -> void
+CraftSharingProtocol.Transport.StdioTransportOptions.WorkingDirectory.get -> string?
+CraftSharingProtocol.Transport.StdioTransportOptions.WorkingDirectory.set -> void
+CraftSharingProtocol.Transport.TransportException
+CraftSharingProtocol.Transport.TransportException.ExitCode.get -> int?
+CraftSharingProtocol.Transport.TransportException.Reason.get -> CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.TransportException.StderrTail.get -> string!
+CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.TransportFailure.Closed = 7 -> CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.TransportFailure.IOError = 6 -> CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.TransportFailure.IncomingMessageTooLarge = 2 -> CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.TransportFailure.OutgoingMessageTooLarge = 1 -> CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.TransportFailure.OutputClosed = 5 -> CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.TransportFailure.ProcessExited = 4 -> CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.TransportFailure.StartFailed = 0 -> CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.TransportFailure.UnterminatedFrame = 3 -> CraftSharingProtocol.Transport.TransportFailure
+CraftSharingProtocol.Transport.UnauthenticatedException
+CraftSharingProtocol.Transport.UnavailableException
+CraftSharingProtocol.Transport.UnknownJsonRpcErrorException
+CraftSharingProtocol.Transport.UnsupportedSpecVersionException
+const CraftSharingProtocol.Transport.AlreadyExistsException.ErrorCode = 1002 -> int
+const CraftSharingProtocol.Transport.DeletedException.ErrorCode = 1011 -> int
+const CraftSharingProtocol.Transport.InvalidParameterException.ErrorCode = -32602 -> int
+const CraftSharingProtocol.Transport.InvalidStoredDataException.ErrorCode = 1008 -> int
+const CraftSharingProtocol.Transport.InvalidSubmissionException.ErrorCode = 1006 -> int
+const CraftSharingProtocol.Transport.JsonRpcInternalErrorException.ErrorCode = -32603 -> int
+const CraftSharingProtocol.Transport.JsonRpcInvalidRequestException.ErrorCode = -32600 -> int
+const CraftSharingProtocol.Transport.JsonRpcMethodNotFoundException.ErrorCode = -32601 -> int
+const CraftSharingProtocol.Transport.JsonRpcParseErrorException.ErrorCode = -32700 -> int
+const CraftSharingProtocol.Transport.NotFoundException.ErrorCode = 1001 -> int
+const CraftSharingProtocol.Transport.PermissionDeniedException.ErrorCode = 1003 -> int
+const CraftSharingProtocol.Transport.PreconditionFailedException.ErrorCode = 1007 -> int
+const CraftSharingProtocol.Transport.ReadOnlyException.ErrorCode = 1004 -> int
+const CraftSharingProtocol.Transport.RevokedException.ErrorCode = 1012 -> int
+const CraftSharingProtocol.Transport.StdioTransportOptions.DefaultMaxMessageBytes = 8388608 -> int
+const CraftSharingProtocol.Transport.StdioTransportOptions.DefaultStderrTailBytes = 8192 -> int
+const CraftSharingProtocol.Transport.UnauthenticatedException.ErrorCode = 1010 -> int
+const CraftSharingProtocol.Transport.UnavailableException.ErrorCode = 1009 -> int
+const CraftSharingProtocol.Transport.UnsupportedSpecVersionException.ErrorCode = 1005 -> int
+static CraftSharingProtocol.Transport.JsonRpcErrorException.Create(int code, string! rpcMessage, System.Text.Json.Nodes.JsonNode? errorData) -> CraftSharingProtocol.Transport.JsonRpcErrorException!
+static CraftSharingProtocol.Transport.StdioTransport.Start(CraftSharingProtocol.Transport.StdioTransportOptions! options) -> CraftSharingProtocol.Transport.StdioTransport!
