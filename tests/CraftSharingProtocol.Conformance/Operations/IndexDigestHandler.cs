@@ -20,7 +20,7 @@ internal sealed class IndexDigestHandler : IOperationHandler
         {
             var bytesMatch = CanonicalJson.Serialize(index).AsSpan()
                 .SequenceEqual(context.ReadBytes(input.GetProperty("expected_serialization")));
-            var digestMatch = CanonicalJson.Sha256Digest(index) == input.GetProperty("expected_digest").GetString();
+            var digestMatch = CanonicalJson.Sha256Digest(index).Value == input.GetProperty("expected_digest").GetString();
             return CaseOutcome.Executed(bytesMatch && digestMatch);
         }
         catch (ArgumentException)
