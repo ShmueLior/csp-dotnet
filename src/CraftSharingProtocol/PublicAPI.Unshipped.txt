@@ -185,3 +185,67 @@ static CraftSharingProtocol.Model.ValidationError.operator ==(CraftSharingProtoc
 ~override CraftSharingProtocol.Identifiers.RevisionDigest.Equals(object obj) -> bool
 ~override CraftSharingProtocol.Identifiers.StoreUri.Equals(object obj) -> bool
 ~override CraftSharingProtocol.Identifiers.Timestamp.Equals(object obj) -> bool
+CraftSharingProtocol.Lifecycle.LifecycleDecision
+CraftSharingProtocol.Lifecycle.LifecycleDecision.Allowed = 0 -> CraftSharingProtocol.Lifecycle.LifecycleDecision
+CraftSharingProtocol.Lifecycle.LifecycleDecision.AllowedWithWarning = 1 -> CraftSharingProtocol.Lifecycle.LifecycleDecision
+CraftSharingProtocol.Lifecycle.LifecycleDecision.Disabled = 3 -> CraftSharingProtocol.Lifecycle.LifecycleDecision
+CraftSharingProtocol.Lifecycle.LifecycleDecision.Refused = 2 -> CraftSharingProtocol.Lifecycle.LifecycleDecision
+CraftSharingProtocol.Lifecycle.LifecycleLabels
+CraftSharingProtocol.Lifecycle.LifecyclePolicy
+CraftSharingProtocol.Lifecycle.LifecycleState
+CraftSharingProtocol.Lifecycle.LifecycleState.Active = 0 -> CraftSharingProtocol.Lifecycle.LifecycleState
+CraftSharingProtocol.Lifecycle.LifecycleState.Deleted = 3 -> CraftSharingProtocol.Lifecycle.LifecycleState
+CraftSharingProtocol.Lifecycle.LifecycleState.Deprecated = 1 -> CraftSharingProtocol.Lifecycle.LifecycleState
+CraftSharingProtocol.Lifecycle.LifecycleState.Revoked = 2 -> CraftSharingProtocol.Lifecycle.LifecycleState
+CraftSharingProtocol.Lifecycle.LifecycleVerdict
+CraftSharingProtocol.Lifecycle.LifecycleVerdict.Decision.get -> CraftSharingProtocol.Lifecycle.LifecycleDecision
+CraftSharingProtocol.Lifecycle.LifecycleVerdict.Label.get -> string?
+CraftSharingProtocol.Lifecycle.LifecycleVerdict.RankBelowActive.get -> bool
+CraftSharingProtocol.Lifecycle.LifecycleVerdict.State.get -> CraftSharingProtocol.Lifecycle.LifecycleState
+CraftSharingProtocol.Lifecycle.LifecycleVerdict.SuccessorLabels.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Lifecycle.LifecycleVerdict.Successors.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Identifiers.CraftUri>!
+CraftSharingProtocol.Lifecycle.LifecycleVerdict.UntrustedReason.get -> string?
+CraftSharingProtocol.State.ConsumerCraftState
+CraftSharingProtocol.State.ConsumerCraftState.Index.get -> CraftSharingProtocol.Model.CraftIndex?
+CraftSharingProtocol.State.ConsumerCraftState.Tombstone.get -> CraftSharingProtocol.Model.CraftTombstone?
+CraftSharingProtocol.State.ConsumerCraftState.UpdatedAt.get -> CraftSharingProtocol.Identifiers.Timestamp
+CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateFault.ConflictingEntry = 2 -> CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateFault.DeletionCleared = 4 -> CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateFault.None = 0 -> CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateFault.PublicationRewritten = 3 -> CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateFault.RevocationCleared = 5 -> CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateFault.Rollback = 1 -> CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateFault.SelfReplacement = 7 -> CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateFault.TombstoneTerminal = 6 -> CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateResult
+CraftSharingProtocol.State.ConsumerStateResult.Accepted.get -> bool
+CraftSharingProtocol.State.ConsumerStateResult.Fault.get -> CraftSharingProtocol.State.ConsumerStateFault
+CraftSharingProtocol.State.ConsumerStateResult.Message.get -> string!
+CraftSharingProtocol.State.IConsumerStateStore
+CraftSharingProtocol.State.IConsumerStateStore.Find(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Identifiers.CraftId id) -> CraftSharingProtocol.State.ConsumerCraftState?
+CraftSharingProtocol.State.IConsumerStateStore.ObserveIndex(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftIndex! index) -> CraftSharingProtocol.State.ConsumerStateResult!
+CraftSharingProtocol.State.IConsumerStateStore.ObserveTombstone(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftTombstone! tombstone) -> CraftSharingProtocol.State.ConsumerStateResult!
+CraftSharingProtocol.State.InMemoryConsumerStateStore
+CraftSharingProtocol.State.InMemoryConsumerStateStore.Find(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Identifiers.CraftId id) -> CraftSharingProtocol.State.ConsumerCraftState?
+CraftSharingProtocol.State.InMemoryConsumerStateStore.InMemoryConsumerStateStore() -> void
+CraftSharingProtocol.State.InMemoryConsumerStateStore.ObserveIndex(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftIndex! index) -> CraftSharingProtocol.State.ConsumerStateResult!
+CraftSharingProtocol.State.InMemoryConsumerStateStore.ObserveTombstone(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftTombstone! tombstone) -> CraftSharingProtocol.State.ConsumerStateResult!
+CraftSharingProtocol.State.JsonFileConsumerStateStore
+CraftSharingProtocol.State.JsonFileConsumerStateStore.Find(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Identifiers.CraftId id) -> CraftSharingProtocol.State.ConsumerCraftState?
+CraftSharingProtocol.State.JsonFileConsumerStateStore.JsonFileConsumerStateStore(string! path) -> void
+CraftSharingProtocol.State.JsonFileConsumerStateStore.ObserveIndex(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftIndex! index) -> CraftSharingProtocol.State.ConsumerStateResult!
+CraftSharingProtocol.State.JsonFileConsumerStateStore.ObserveTombstone(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftTombstone! tombstone) -> CraftSharingProtocol.State.ConsumerStateResult!
+const CraftSharingProtocol.Lifecycle.LifecycleLabels.Deleted = "[Deleted] The publisher deleted this. It is not available." -> string!
+const CraftSharingProtocol.Lifecycle.LifecycleLabels.Deprecated = "[Deprecated] The publisher marked this craft as deprecated." -> string!
+const CraftSharingProtocol.Lifecycle.LifecycleLabels.Revoked = "[Revoked] The publisher revoked this revision. Do not use it." -> string!
+static CraftSharingProtocol.Lifecycle.LifecycleLabels.Successor(CraftSharingProtocol.Identifiers.CraftUri successor) -> string!
+static CraftSharingProtocol.Lifecycle.LifecycleLabels.SuccessorInOtherStore(CraftSharingProtocol.Identifiers.CraftUri successor) -> string!
+static CraftSharingProtocol.Lifecycle.LifecycleLabels.UntrustedReason(string! reason) -> string!
+static CraftSharingProtocol.Lifecycle.LifecyclePolicy.ForAdoption(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftIndex! index, CraftSharingProtocol.Identifiers.RevisionDigest? revision = null) -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
+static CraftSharingProtocol.Lifecycle.LifecyclePolicy.ForAdoption(CraftSharingProtocol.Model.CraftTombstone! tombstone) -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
+static CraftSharingProtocol.Lifecycle.LifecyclePolicy.ForDiscovery(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftIndex! index, CraftSharingProtocol.Identifiers.RevisionDigest? revision = null, bool includeRevoked = false) -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
+static CraftSharingProtocol.Lifecycle.LifecyclePolicy.ForDiscovery(CraftSharingProtocol.Model.CraftTombstone! tombstone) -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
+static CraftSharingProtocol.Lifecycle.LifecyclePolicy.ForHeld(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftIndex! index, CraftSharingProtocol.Identifiers.RevisionDigest revision) -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
+static CraftSharingProtocol.Lifecycle.LifecyclePolicy.ForHeld(CraftSharingProtocol.Model.CraftTombstone! tombstone) -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
+static CraftSharingProtocol.State.JsonFileConsumerStateStore.DefaultPath.get -> string!
