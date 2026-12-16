@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using CraftSharingProtocol.FileStore;
@@ -42,8 +41,18 @@ public sealed class FileStoreBackendTests : IDisposable
 
     public void Dispose() => Directory.Delete(_dir, recursive: true);
 
-    private static string SampleStoreFolder([CallerFilePath] string here = "") =>
-        Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", "CraftSharingProtocol.Tests", "FileStore", "SampleStore"));
+    private static string SampleStoreFolder()
+    {
+        // Source paths are mapped in CI builds, so find the repository from the test binaries instead.
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "CspDotnet.slnx")))
+        {
+            directory = directory.Parent;
+        }
+
+        return Path.Combine(directory?.FullName ?? throw new DirectoryNotFoundException("CspDotnet.slnx not found."),
+            "tests", "CraftSharingProtocol.Tests", "FileStore", "SampleStore");
+    }
 
     private CraftUri Pinned(string id, string? digest = null)
     {
