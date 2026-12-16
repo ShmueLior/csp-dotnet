@@ -575,3 +575,43 @@ const CraftSharingProtocol.FileStore.CraftSearchResult.ResultLimit = "result_lim
 const CraftSharingProtocol.FileStore.FileCraftStore.StoreDirectory = ".csp_store" -> string!
 static CraftSharingProtocol.FileStore.FileCraftStore.GetStoreUri(string! path) -> CraftSharingProtocol.Identifiers.StoreUri
 CraftSharingProtocol.FileStore.CraftSearchFailure.Craft.get -> CraftSharingProtocol.Identifiers.CraftId?
+CraftSharingProtocol.Backends.BackendRegistration
+CraftSharingProtocol.Backends.BackendRegistration.Covers(CraftSharingProtocol.Identifiers.StoreUri store) -> bool
+CraftSharingProtocol.Backends.BackendRegistration.Overlaps(CraftSharingProtocol.Backends.BackendRegistration! other) -> bool
+CraftSharingProtocol.Backends.BackendRegistration.UriPrefixes.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Backends.BackendRegistry
+CraftSharingProtocol.Backends.BackendRegistry.BackendRegistry(System.Collections.Generic.IEnumerable<CraftSharingProtocol.Backends.BackendRegistration!>! registrations) -> void
+CraftSharingProtocol.Backends.BackendRegistry.Registrations.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Backends.BackendRegistration!>!
+CraftSharingProtocol.Backends.BackendRegistry.Select(CraftSharingProtocol.Identifiers.StoreUri store) -> CraftSharingProtocol.Backends.BackendRegistration!
+CraftSharingProtocol.Backends.FileBackendRegistration
+CraftSharingProtocol.Backends.FileBackendRegistration.FileBackendRegistration(System.Collections.Generic.IEnumerable<string!>! storePaths) -> void
+CraftSharingProtocol.Backends.FileBackendRegistration.StorePaths.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Backends.StdioBackendRegistration
+CraftSharingProtocol.Backends.StdioBackendRegistration.Command.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Backends.StdioBackendRegistration.StdioBackendRegistration(System.Collections.Generic.IEnumerable<string!>! uriPrefixes, System.Collections.Generic.IEnumerable<string!>! command) -> void
+CraftSharingProtocol.Backends.StdioBackendRegistration.WorkingDirectory.get -> string?
+CraftSharingProtocol.Backends.StdioBackendRegistration.WorkingDirectory.init -> void
+CraftSharingProtocol.Backends.StdioCraftStore
+CraftSharingProtocol.Backends.StdioCraftStore.BackendVersion.get -> string!
+CraftSharingProtocol.Backends.StdioCraftStore.Dispose() -> void
+CraftSharingProtocol.Backends.StdioCraftStore.DisposeAsync() -> System.Threading.Tasks.ValueTask
+CraftSharingProtocol.Backends.StdioCraftStore.Fetch(CraftSharingProtocol.Identifiers.CraftUri craft) -> CraftSharingProtocol.FileStore.CraftFetchResult!
+CraftSharingProtocol.Backends.StdioCraftStore.FetchAsset(CraftSharingProtocol.Identifiers.CraftUri craft, string! path) -> byte[]!
+CraftSharingProtocol.Backends.StdioCraftStore.List(CraftSharingProtocol.Identifiers.StoreUri store) -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.FileStore.CraftListEntry!>!
+CraftSharingProtocol.Backends.StdioCraftStore.Methods.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Backends.StdioCraftStore.Resolve(CraftSharingProtocol.Identifiers.StoreUri store) -> CraftSharingProtocol.Model.StoreMetadata!
+CraftSharingProtocol.Backends.StdioCraftStore.Search(CraftSharingProtocol.FileStore.CraftSearchRequest! request) -> CraftSharingProtocol.FileStore.CraftSearchResult!
+CraftSharingProtocol.Backends.StdioCraftStore.Stores.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Identifiers.StoreUri>!
+CraftSharingProtocol.Backends.UnsupportedSchemeException
+CraftSharingProtocol.Backends.UnsupportedSchemeException.Store.get -> CraftSharingProtocol.Identifiers.StoreUri
+CraftSharingProtocol.Backends.UnsupportedSchemeException.UnsupportedSchemeException(CraftSharingProtocol.Identifiers.StoreUri store) -> void
+abstract CraftSharingProtocol.Backends.BackendRegistration.CreateBackendAsync(CraftSharingProtocol.State.IConsumerStateStore? consumerState = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<CraftSharingProtocol.FileStore.ICraftStoreBackend!>!
+const CraftSharingProtocol.Backends.UnsupportedSchemeException.ClientAction = "configure_backend" -> string!
+const CraftSharingProtocol.Backends.UnsupportedSchemeException.ErrorName = "UnsupportedScheme" -> string!
+const CraftSharingProtocol.Backends.UnsupportedSchemeException.Reason = "backend_scope_mismatch" -> string!
+const CraftSharingProtocol.Backends.UnsupportedSchemeException.ResourceKind = "store" -> string!
+override CraftSharingProtocol.Backends.FileBackendRegistration.CreateBackendAsync(CraftSharingProtocol.State.IConsumerStateStore? consumerState = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<CraftSharingProtocol.FileStore.ICraftStoreBackend!>!
+override CraftSharingProtocol.Backends.StdioBackendRegistration.CreateBackendAsync(CraftSharingProtocol.State.IConsumerStateStore? consumerState = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<CraftSharingProtocol.FileStore.ICraftStoreBackend!>!
+static CraftSharingProtocol.Backends.StdioBackendRegistration.FromJson(System.Text.Json.Nodes.JsonObject! json) -> CraftSharingProtocol.Backends.StdioBackendRegistration!
+static CraftSharingProtocol.Backends.StdioCraftStore.StartAsync(CraftSharingProtocol.Backends.StdioBackendRegistration! registration, System.Collections.Generic.IEnumerable<CraftSharingProtocol.Identifiers.StoreUri>? stores = null, CraftSharingProtocol.State.IConsumerStateStore? consumerState = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<CraftSharingProtocol.Backends.StdioCraftStore!>!
+static readonly CraftSharingProtocol.Backends.StdioCraftStore.RequiredMethods -> System.Collections.Generic.IReadOnlyList<string!>!
