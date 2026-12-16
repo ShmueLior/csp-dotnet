@@ -23,7 +23,7 @@ public static class Frontmatter
     /// <returns>The frontmatter bytes between the delimiter lines and the exact remaining body bytes.</returns>
     /// <exception cref="FormatException">
     /// The document is not UTF-8 without a byte order mark, does not start with a <c>---</c> line,
-    /// has no closing <c>---</c> line, or its frontmatter exceeds <see cref="MaxBytes"/>.
+    /// has no closing <c>---</c> line ending in LF or CRLF, or its frontmatter exceeds <see cref="MaxBytes"/>.
     /// </exception>
     public static FrontmatterSplit Split(ReadOnlyMemory<byte> document)
     {
@@ -60,12 +60,12 @@ public static class Frontmatter
                 content = content[..^1];
             }
 
-            if (content.SequenceEqual("---"u8))
+            // Delimiters occupy complete LF or CRLF lines (data-model 3.2), so a closing '---' at end of input does not count.
+            if (newline >= 0 && content.SequenceEqual("---"u8))
             {
                 var length = lineStart - start;
                 CheckSize(length);
-                var bodyStart = newline < 0 ? bytes.Length : lineStart + newline + 1;
-                return new FrontmatterSplit(document.Slice(start, length), document[bodyStart..]);
+                return new FrontmatterSplit(document.Slice(start, length), document[(lineStart + newline + 1)..]);
             }
 
             CheckSize(lineStart + lineEnd - start);
