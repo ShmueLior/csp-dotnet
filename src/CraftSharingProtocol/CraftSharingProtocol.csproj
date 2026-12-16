@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <PackageId>CraftSharingProtocol</PackageId>
+    <RootNamespace>CraftSharingProtocol</RootNamespace>
+    <Description>.NET SDK for the Craft Sharing Protocol (CSP): read, verify and search crafts from CSP stores.</Description>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CraftSharingProtocol.Tests" />
+    <InternalsVisibleTo Include="CraftSharingProtocol.Conformance" />
+    <InternalsVisibleTo Include="CraftSharingProtocol.Mcp" />
+    <InternalsVisibleTo Include="CraftSharingProtocol.Mcp.Tests" />
+  </ItemGroup>
+
+</Project>

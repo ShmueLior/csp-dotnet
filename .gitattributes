@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cs diff=csharp
+
+# Vendored spec files are byte-exact copies of upstream. Fixture bytes feed
+# expected SHA-256 digests, so Git must never convert them on checkout.
+spec/** -text

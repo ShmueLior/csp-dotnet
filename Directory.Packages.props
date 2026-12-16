@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <!--
+    Every package the MVP plans to use is listed up front, so parallel units only
+    add a PackageReference to their own project and never edit this file.
+    A project references a package only when its unit needs it.
+  -->
+  <ItemGroup Label="SDK runtime (YamlDotNet is the only runtime dependency of the SDK)">
+    <PackageVersion Include="YamlDotNet" Version="18.1.1" />
+  </ItemGroup>
+  <ItemGroup Label="MCP server">
+    <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
+  </ItemGroup>
+  <ItemGroup Label="Build">
+    <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
+  </ItemGroup>
+  <ItemGroup Label="Tests">
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="McpProbe" Version="1.1.0" />
+  </ItemGroup>
+</Project>

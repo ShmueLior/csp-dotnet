@@ -1,0 +1,22 @@
+name: Upstream spec watch
+
+# Fails with a readable summary when upstream CSP changes specification/VERSION
+# or the conformance tree after the commit pinned in spec/<version>/SPEC_COMMIT.
+# It only reads: it opens no issues or PRs and posts nothing.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Compare upstream with the pinned spec
+        run: bash tools/check-upstream.sh
