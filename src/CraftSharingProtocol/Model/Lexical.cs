@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using CraftSharingProtocol.Identifiers;
 
 namespace CraftSharingProtocol.Model;
 
@@ -36,24 +37,7 @@ internal static partial class Lexical
     }
 
     /// <summary><c>common.schema.json#/$defs/UserUri</c>: <c>host/username</c> without white space or controls.</summary>
-    public static bool IsUserUri(string value)
-    {
-        var slash = value.IndexOf('/', StringComparison.Ordinal);
-        if (slash <= 0 || slash == value.Length - 1 || value.IndexOf('/', slash + 1) >= 0)
-        {
-            return false;
-        }
-
-        foreach (var c in value)
-        {
-            if (c <= 0x20 || c == 0x7f || IsUnicodeSpace(c))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
+    public static bool IsUserUri(string value) => UserUri.TryParse(value, out _);
 
     /// <summary><c>tags.schema.json#/$defs/Tag</c>: 1 to 50 code points, no controls, no surrounding white space.</summary>
     public static bool IsTag(string value)

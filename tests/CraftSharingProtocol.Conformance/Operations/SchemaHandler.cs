@@ -24,6 +24,10 @@ internal sealed class SchemaHandler : IOperationHandler
         ["store_metadata.schema.json#/$defs/Curator/properties/url"] = data => Text(data, Lexical.IsCuratorUrl),
         ["common.schema.json#/$defs/CraftId"] = data => Text(data, s => CraftId.TryParse(s, out _)),
         ["common.schema.json#/$defs/CraftUri"] = data => Text(data, s => CraftUri.TryParse(s, out _)),
+        ["common.schema.json#/$defs/PinnedCraftUri"] = data => Text(data, s => CraftUri.TryParse(s, out var uri) && uri.IsPinned),
+        ["common.schema.json#/$defs/UnpinnedCraftUri"] = data => Text(data, s => CraftUri.TryParse(s, out var uri) && !uri.IsPinned),
+        ["common.schema.json#/$defs/UserUri"] = data => Text(data, s => UserUri.TryParse(s, out _)),
+        ["common.schema.json#/$defs/DiscoveryLimits"] = data => Resource(data, json => DiscoveryLimits.TryParse(json, out _, out _)),
         ["common.schema.json#/$defs/StoreUri"] = data => Text(data, s => StoreUri.TryParse(s, out _)),
         ["common.schema.json#/$defs/DateTime"] = data => Text(data, s => Timestamp.TryParse(s, out _)),
     };
