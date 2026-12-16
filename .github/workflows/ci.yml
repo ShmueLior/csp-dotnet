@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build -c Release --no-restore
+
+      - name: Test
+        run: dotnet test --solution CspDotnet.slnx -c Release --no-build
+
+      - name: Conformance summary
+        if: always()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(tests/CraftSharingProtocol.Conformance/bin/Release/*/conformance-summary.md)
+          if [[ ${#files[@]} -eq 0 ]]; then
+            echo "No conformance summary was written."
+            exit 0
+          fi
+          for f in "${files[@]}"; do
+            cat "$f"
+            echo
+          done
+
+      - name: Check the vendored spec matches upstream byte for byte
+        if: matrix.os == 'ubuntu-latest'
+        run: bash tools/sync-spec.sh --check
+
+      - name: Pack
+        if: matrix.os == 'ubuntu-latest'
+        run: dotnet pack -c Release --no-build -o artifacts

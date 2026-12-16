@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CraftSharingProtocol/CraftSharingProtocol.csproj" />
+    <Project Path="src/CraftSharingProtocol.Mcp/CraftSharingProtocol.Mcp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CraftSharingProtocol.Conformance/CraftSharingProtocol.Conformance.csproj" />
+    <Project Path="tests/CraftSharingProtocol.Mcp.Tests/CraftSharingProtocol.Mcp.Tests.csproj" />
+    <Project Path="tests/CraftSharingProtocol.Tests/CraftSharingProtocol.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>craft-sharing-mcp</ToolCommandName>
+    <PackageId>CraftSharingProtocol.Mcp</PackageId>
+    <RootNamespace>CraftSharingProtocol.Mcp</RootNamespace>
+    <RollForward>Major</RollForward>
+    <Description>craft-sharing-mcp: a read-only MCP server that lists, searches and reads verified crafts from Craft Sharing Protocol stores.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CraftSharingProtocol\CraftSharingProtocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CraftSharingProtocol.Mcp.Tests" />
+  </ItemGroup>
+
+</Project>

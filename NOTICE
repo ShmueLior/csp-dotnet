@@ -1,0 +1,8 @@
+csp-dotnet
+Copyright 2026 Lior Shmueli
+
+This product includes files from the Craft Sharing Protocol specification
+(https://github.com/craftsharingprotocol/craftsharingprotocol), tag
+csp--v0.19.0, commit d21da26e3308d57c64d7720226736c77cda536e7,
+Copyright 2026 ServiceNow, licensed under the Apache License, Version 2.0.
+These files are in spec/0.19.0/ with their upstream LICENSE.
