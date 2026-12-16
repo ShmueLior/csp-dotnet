@@ -12,4 +12,11 @@ metadata_history
 publish_pinned_asset
 retry_update
 revision
-schema
+schema:audience
+schema:backend_registration
+schema:common
+schema:craft_metadata
+schema:craft_metadata_published
+schema:crafts_catalog
+schema:evidence
+schema:integrity_manifest

@@ -6,7 +6,7 @@ CraftSharingProtocol.Json.StrictJson
 const CraftSharingProtocol.Json.StrictJson.ManifestMaxBytes = 65536 -> int
 const CraftSharingProtocol.Json.StrictJson.MaxDepth = 64 -> int
 static CraftSharingProtocol.Json.CanonicalJson.Serialize(System.Text.Json.Nodes.JsonNode? value) -> byte[]!
-static CraftSharingProtocol.Json.CanonicalJson.Sha256Digest(System.Text.Json.Nodes.JsonNode? value) -> string!
+static CraftSharingProtocol.Json.CanonicalJson.Sha256Digest(System.Text.Json.Nodes.JsonNode? value) -> CraftSharingProtocol.Identifiers.RevisionDigest
 static CraftSharingProtocol.Json.StrictJson.ParseObject(System.ReadOnlySpan<byte> utf8, int maxBytes) -> System.Text.Json.Nodes.JsonObject!
 CraftSharingProtocol.Yaml.Frontmatter
 const CraftSharingProtocol.Yaml.Frontmatter.MaxBytes = 65536 -> int
@@ -18,3 +18,170 @@ static CraftSharingProtocol.Yaml.Frontmatter.ParseMapping(System.ReadOnlySpan<by
 static CraftSharingProtocol.Yaml.Frontmatter.ParseMapping(System.ReadOnlySpan<byte> yaml, int maxBytes) -> System.Text.Json.Nodes.JsonObject!
 CraftSharingProtocol.Yaml.CanonicalCraftDocument
 static CraftSharingProtocol.Yaml.CanonicalCraftDocument.Encode(System.Text.Json.Nodes.JsonObject! metadata, string! body) -> byte[]!
+CraftSharingProtocol.Identifiers.CraftId
+CraftSharingProtocol.Identifiers.CraftId.CraftId() -> void
+CraftSharingProtocol.Identifiers.CraftId.Equals(CraftSharingProtocol.Identifiers.CraftId other) -> bool
+CraftSharingProtocol.Identifiers.CraftId.Value.get -> string!
+CraftSharingProtocol.Identifiers.CraftUri
+CraftSharingProtocol.Identifiers.CraftUri.CraftUri() -> void
+CraftSharingProtocol.Identifiers.CraftUri.Equals(CraftSharingProtocol.Identifiers.CraftUri other) -> bool
+CraftSharingProtocol.Identifiers.CraftUri.Id.get -> CraftSharingProtocol.Identifiers.CraftId
+CraftSharingProtocol.Identifiers.CraftUri.IsPinned.get -> bool
+CraftSharingProtocol.Identifiers.CraftUri.Pin(CraftSharingProtocol.Identifiers.RevisionDigest revision) -> CraftSharingProtocol.Identifiers.CraftUri
+CraftSharingProtocol.Identifiers.CraftUri.Revision.get -> CraftSharingProtocol.Identifiers.RevisionDigest?
+CraftSharingProtocol.Identifiers.CraftUri.Store.get -> CraftSharingProtocol.Identifiers.StoreUri
+CraftSharingProtocol.Identifiers.CraftUri.Value.get -> string!
+CraftSharingProtocol.Identifiers.RevisionDigest
+CraftSharingProtocol.Identifiers.RevisionDigest.Equals(CraftSharingProtocol.Identifiers.RevisionDigest other) -> bool
+CraftSharingProtocol.Identifiers.RevisionDigest.Hex.get -> string!
+CraftSharingProtocol.Identifiers.RevisionDigest.RevisionDigest() -> void
+CraftSharingProtocol.Identifiers.RevisionDigest.Value.get -> string!
+CraftSharingProtocol.Identifiers.StoreUri
+CraftSharingProtocol.Identifiers.StoreUri.Equals(CraftSharingProtocol.Identifiers.StoreUri other) -> bool
+CraftSharingProtocol.Identifiers.StoreUri.IsRecognizedScheme.get -> bool
+CraftSharingProtocol.Identifiers.StoreUri.Scheme.get -> string!
+CraftSharingProtocol.Identifiers.StoreUri.StoreUri() -> void
+CraftSharingProtocol.Identifiers.StoreUri.Value.get -> string!
+CraftSharingProtocol.Identifiers.Timestamp
+CraftSharingProtocol.Identifiers.Timestamp.Equals(CraftSharingProtocol.Identifiers.Timestamp other) -> bool
+CraftSharingProtocol.Identifiers.Timestamp.Instant.get -> System.DateTimeOffset
+CraftSharingProtocol.Identifiers.Timestamp.Timestamp() -> void
+CraftSharingProtocol.Identifiers.Timestamp.Value.get -> string!
+CraftSharingProtocol.Model.CraftDeletion
+CraftSharingProtocol.Model.CraftDeletion.At.get -> CraftSharingProtocol.Identifiers.Timestamp
+CraftSharingProtocol.Model.CraftDeletion.By.get -> string!
+CraftSharingProtocol.Model.CraftDeletion.Reason.get -> string?
+CraftSharingProtocol.Model.CraftIndex
+CraftSharingProtocol.Model.CraftIndex.DefaultRevisionDigest.get -> CraftSharingProtocol.Identifiers.RevisionDigest
+CraftSharingProtocol.Model.CraftIndex.Deprecated.get -> CraftSharingProtocol.Model.CraftLifecycleState?
+CraftSharingProtocol.Model.CraftIndex.Id.get -> CraftSharingProtocol.Identifiers.CraftId
+CraftSharingProtocol.Model.CraftIndex.Revisions.get -> System.Collections.Generic.IReadOnlyDictionary<CraftSharingProtocol.Identifiers.RevisionDigest, CraftSharingProtocol.Model.CraftPublication!>!
+CraftSharingProtocol.Model.CraftIndex.SpecVersion.get -> string!
+CraftSharingProtocol.Model.CraftIndex.ToJsonObject() -> System.Text.Json.Nodes.JsonObject!
+CraftSharingProtocol.Model.CraftIndex.UpdatedAt.get -> CraftSharingProtocol.Identifiers.Timestamp
+CraftSharingProtocol.Model.CraftLifecycleState
+CraftSharingProtocol.Model.CraftLifecycleState.At.get -> CraftSharingProtocol.Identifiers.Timestamp
+CraftSharingProtocol.Model.CraftLifecycleState.By.get -> string!
+CraftSharingProtocol.Model.CraftLifecycleState.Reason.get -> string!
+CraftSharingProtocol.Model.CraftLifecycleState.ReplacedBy.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Identifiers.CraftUri>!
+CraftSharingProtocol.Model.CraftManifest
+CraftSharingProtocol.Model.CraftManifest.Assets.get -> System.Collections.Generic.IReadOnlyDictionary<string!, CraftSharingProtocol.Model.ManifestAsset!>!
+CraftSharingProtocol.Model.CraftManifest.CraftDocumentSha256.get -> string!
+CraftSharingProtocol.Model.CraftManifest.CraftDocumentSize.get -> long
+CraftSharingProtocol.Model.CraftManifest.SpecVersion.get -> string!
+CraftSharingProtocol.Model.CraftManifest.ToJsonObject() -> System.Text.Json.Nodes.JsonObject!
+CraftSharingProtocol.Model.CraftMetadata
+CraftSharingProtocol.Model.CraftMetadata.ApplicabilityContexts.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Model.CraftMetadata.Description.get -> string!
+CraftSharingProtocol.Model.CraftMetadata.ExclusionContexts.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Model.CraftMetadata.Id.get -> CraftSharingProtocol.Identifiers.CraftId
+CraftSharingProtocol.Model.CraftMetadata.Kinds.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Model.CraftMetadata.Name.get -> string!
+CraftSharingProtocol.Model.CraftMetadata.Provenance.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ProvenanceEvent!>!
+CraftSharingProtocol.Model.CraftMetadata.SpecVersion.get -> string!
+CraftSharingProtocol.Model.CraftMetadata.Tags.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Model.CraftMetadata.ToJsonObject() -> System.Text.Json.Nodes.JsonObject!
+CraftSharingProtocol.Model.CraftMetadata.UnknownKeyCount.get -> int
+CraftSharingProtocol.Model.CraftPublication
+CraftSharingProtocol.Model.CraftPublication.By.get -> string!
+CraftSharingProtocol.Model.CraftPublication.Deleted.get -> CraftSharingProtocol.Model.CraftDeletion?
+CraftSharingProtocol.Model.CraftPublication.PublishedAt.get -> CraftSharingProtocol.Identifiers.Timestamp
+CraftSharingProtocol.Model.CraftPublication.Revoked.get -> CraftSharingProtocol.Model.CraftLifecycleState?
+CraftSharingProtocol.Model.CraftPublication.Source.get -> CraftSharingProtocol.Identifiers.CraftUri?
+CraftSharingProtocol.Model.CraftTombstone
+CraftSharingProtocol.Model.CraftTombstone.Deleted.get -> CraftSharingProtocol.Model.CraftDeletion!
+CraftSharingProtocol.Model.CraftTombstone.Id.get -> CraftSharingProtocol.Identifiers.CraftId
+CraftSharingProtocol.Model.CraftTombstone.SpecVersion.get -> string!
+CraftSharingProtocol.Model.CraftTombstone.ToJsonObject() -> System.Text.Json.Nodes.JsonObject!
+CraftSharingProtocol.Model.CraftTombstone.UpdatedAt.get -> CraftSharingProtocol.Identifiers.Timestamp
+CraftSharingProtocol.Model.ManifestAsset
+CraftSharingProtocol.Model.ManifestAsset.Executable.get -> bool
+CraftSharingProtocol.Model.ManifestAsset.MediaType.get -> string!
+CraftSharingProtocol.Model.ManifestAsset.Sha256.get -> string!
+CraftSharingProtocol.Model.ManifestAsset.Size.get -> long
+CraftSharingProtocol.Model.ProvenanceEvent
+CraftSharingProtocol.Model.ProvenanceEvent.Action.get -> string!
+CraftSharingProtocol.Model.ProvenanceEvent.At.get -> CraftSharingProtocol.Identifiers.Timestamp
+CraftSharingProtocol.Model.ProvenanceEvent.By.get -> string!
+CraftSharingProtocol.Model.ProvenanceEvent.Parent.get -> CraftSharingProtocol.Identifiers.RevisionDigest?
+CraftSharingProtocol.Model.ResourceValidationException
+CraftSharingProtocol.Model.ResourceValidationException.Errors.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>!
+CraftSharingProtocol.Model.ResourceValidationException.ResourceValidationException(string! resource, System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> void
+CraftSharingProtocol.Model.StoreCurator
+CraftSharingProtocol.Model.StoreCurator.Email.get -> string?
+CraftSharingProtocol.Model.StoreCurator.Name.get -> string?
+CraftSharingProtocol.Model.StoreCurator.Uri.get -> string!
+CraftSharingProtocol.Model.StoreCurator.Url.get -> string?
+CraftSharingProtocol.Model.StoreMetadata
+CraftSharingProtocol.Model.StoreMetadata.Curator.get -> CraftSharingProtocol.Model.StoreCurator!
+CraftSharingProtocol.Model.StoreMetadata.Description.get -> string!
+CraftSharingProtocol.Model.StoreMetadata.Digest.get -> CraftSharingProtocol.Identifiers.RevisionDigest
+CraftSharingProtocol.Model.StoreMetadata.Guidelines.get -> string!
+CraftSharingProtocol.Model.StoreMetadata.Name.get -> string!
+CraftSharingProtocol.Model.StoreMetadata.SpecVersion.get -> string!
+CraftSharingProtocol.Model.StoreMetadata.Tags.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.Model.StoreMetadata.ToJsonObject() -> System.Text.Json.Nodes.JsonObject!
+CraftSharingProtocol.Model.StoreMetadata.Uri.get -> CraftSharingProtocol.Identifiers.StoreUri
+CraftSharingProtocol.Model.ValidationError
+CraftSharingProtocol.Model.ValidationError.<Clone>$() -> CraftSharingProtocol.Model.ValidationError!
+CraftSharingProtocol.Model.ValidationError.Deconstruct(out string! Rule, out string! JsonPointer, out string! Message) -> void
+CraftSharingProtocol.Model.ValidationError.Equals(CraftSharingProtocol.Model.ValidationError? other) -> bool
+CraftSharingProtocol.Model.ValidationError.JsonPointer.get -> string!
+CraftSharingProtocol.Model.ValidationError.JsonPointer.init -> void
+CraftSharingProtocol.Model.ValidationError.Message.get -> string!
+CraftSharingProtocol.Model.ValidationError.Message.init -> void
+CraftSharingProtocol.Model.ValidationError.Rule.get -> string!
+CraftSharingProtocol.Model.ValidationError.Rule.init -> void
+CraftSharingProtocol.Model.ValidationError.ValidationError(string! Rule, string! JsonPointer, string! Message) -> void
+const CraftSharingProtocol.Identifiers.CraftId.Prefix = "craft_" -> string!
+const CraftSharingProtocol.Identifiers.RevisionDigest.Prefix = "sha256:" -> string!
+override CraftSharingProtocol.Identifiers.CraftId.GetHashCode() -> int
+override CraftSharingProtocol.Identifiers.CraftId.ToString() -> string!
+override CraftSharingProtocol.Identifiers.CraftUri.GetHashCode() -> int
+override CraftSharingProtocol.Identifiers.CraftUri.ToString() -> string!
+override CraftSharingProtocol.Identifiers.RevisionDigest.GetHashCode() -> int
+override CraftSharingProtocol.Identifiers.RevisionDigest.ToString() -> string!
+override CraftSharingProtocol.Identifiers.StoreUri.GetHashCode() -> int
+override CraftSharingProtocol.Identifiers.StoreUri.ToString() -> string!
+override CraftSharingProtocol.Identifiers.Timestamp.GetHashCode() -> int
+override CraftSharingProtocol.Identifiers.Timestamp.ToString() -> string!
+override CraftSharingProtocol.Model.ValidationError.Equals(object? obj) -> bool
+override CraftSharingProtocol.Model.ValidationError.GetHashCode() -> int
+override CraftSharingProtocol.Model.ValidationError.ToString() -> string!
+static CraftSharingProtocol.Identifiers.CraftId.Parse(string! value) -> CraftSharingProtocol.Identifiers.CraftId
+static CraftSharingProtocol.Identifiers.CraftId.TryParse(string? value, out CraftSharingProtocol.Identifiers.CraftId result) -> bool
+static CraftSharingProtocol.Identifiers.CraftId.operator !=(CraftSharingProtocol.Identifiers.CraftId left, CraftSharingProtocol.Identifiers.CraftId right) -> bool
+static CraftSharingProtocol.Identifiers.CraftId.operator ==(CraftSharingProtocol.Identifiers.CraftId left, CraftSharingProtocol.Identifiers.CraftId right) -> bool
+static CraftSharingProtocol.Identifiers.CraftUri.Parse(string! value) -> CraftSharingProtocol.Identifiers.CraftUri
+static CraftSharingProtocol.Identifiers.CraftUri.TryParse(string? value, out CraftSharingProtocol.Identifiers.CraftUri result) -> bool
+static CraftSharingProtocol.Identifiers.CraftUri.operator !=(CraftSharingProtocol.Identifiers.CraftUri left, CraftSharingProtocol.Identifiers.CraftUri right) -> bool
+static CraftSharingProtocol.Identifiers.CraftUri.operator ==(CraftSharingProtocol.Identifiers.CraftUri left, CraftSharingProtocol.Identifiers.CraftUri right) -> bool
+static CraftSharingProtocol.Identifiers.RevisionDigest.Parse(string! value) -> CraftSharingProtocol.Identifiers.RevisionDigest
+static CraftSharingProtocol.Identifiers.RevisionDigest.TryParse(string? value, out CraftSharingProtocol.Identifiers.RevisionDigest result) -> bool
+static CraftSharingProtocol.Identifiers.RevisionDigest.operator !=(CraftSharingProtocol.Identifiers.RevisionDigest left, CraftSharingProtocol.Identifiers.RevisionDigest right) -> bool
+static CraftSharingProtocol.Identifiers.RevisionDigest.operator ==(CraftSharingProtocol.Identifiers.RevisionDigest left, CraftSharingProtocol.Identifiers.RevisionDigest right) -> bool
+static CraftSharingProtocol.Identifiers.StoreUri.Parse(string! value) -> CraftSharingProtocol.Identifiers.StoreUri
+static CraftSharingProtocol.Identifiers.StoreUri.TryParse(string? value, out CraftSharingProtocol.Identifiers.StoreUri result) -> bool
+static CraftSharingProtocol.Identifiers.StoreUri.operator !=(CraftSharingProtocol.Identifiers.StoreUri left, CraftSharingProtocol.Identifiers.StoreUri right) -> bool
+static CraftSharingProtocol.Identifiers.StoreUri.operator ==(CraftSharingProtocol.Identifiers.StoreUri left, CraftSharingProtocol.Identifiers.StoreUri right) -> bool
+static CraftSharingProtocol.Identifiers.Timestamp.Parse(string! value) -> CraftSharingProtocol.Identifiers.Timestamp
+static CraftSharingProtocol.Identifiers.Timestamp.TryParse(string? value, out CraftSharingProtocol.Identifiers.Timestamp result) -> bool
+static CraftSharingProtocol.Identifiers.Timestamp.operator !=(CraftSharingProtocol.Identifiers.Timestamp left, CraftSharingProtocol.Identifiers.Timestamp right) -> bool
+static CraftSharingProtocol.Identifiers.Timestamp.operator ==(CraftSharingProtocol.Identifiers.Timestamp left, CraftSharingProtocol.Identifiers.Timestamp right) -> bool
+static CraftSharingProtocol.Model.CraftIndex.Parse(System.Text.Json.Nodes.JsonObject! json) -> CraftSharingProtocol.Model.CraftIndex!
+static CraftSharingProtocol.Model.CraftIndex.TryParse(System.Text.Json.Nodes.JsonObject! json, out CraftSharingProtocol.Model.CraftIndex? result, out System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> bool
+static CraftSharingProtocol.Model.CraftManifest.Parse(System.Text.Json.Nodes.JsonObject! json) -> CraftSharingProtocol.Model.CraftManifest!
+static CraftSharingProtocol.Model.CraftManifest.TryParse(System.Text.Json.Nodes.JsonObject! json, out CraftSharingProtocol.Model.CraftManifest? result, out System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> bool
+static CraftSharingProtocol.Model.CraftMetadata.Parse(System.Text.Json.Nodes.JsonObject! json) -> CraftSharingProtocol.Model.CraftMetadata!
+static CraftSharingProtocol.Model.CraftMetadata.TryParse(System.Text.Json.Nodes.JsonObject! json, out CraftSharingProtocol.Model.CraftMetadata? result, out System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> bool
+static CraftSharingProtocol.Model.CraftTombstone.Parse(System.Text.Json.Nodes.JsonObject! json) -> CraftSharingProtocol.Model.CraftTombstone!
+static CraftSharingProtocol.Model.CraftTombstone.TryParse(System.Text.Json.Nodes.JsonObject! json, out CraftSharingProtocol.Model.CraftTombstone? result, out System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> bool
+static CraftSharingProtocol.Model.StoreMetadata.Parse(System.Text.Json.Nodes.JsonObject! json) -> CraftSharingProtocol.Model.StoreMetadata!
+static CraftSharingProtocol.Model.StoreMetadata.TryParse(System.Text.Json.Nodes.JsonObject! json, out CraftSharingProtocol.Model.StoreMetadata? result, out System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> bool
+static CraftSharingProtocol.Model.ValidationError.operator !=(CraftSharingProtocol.Model.ValidationError? left, CraftSharingProtocol.Model.ValidationError? right) -> bool
+static CraftSharingProtocol.Model.ValidationError.operator ==(CraftSharingProtocol.Model.ValidationError? left, CraftSharingProtocol.Model.ValidationError? right) -> bool
+~override CraftSharingProtocol.Identifiers.CraftId.Equals(object obj) -> bool
+~override CraftSharingProtocol.Identifiers.CraftUri.Equals(object obj) -> bool
+~override CraftSharingProtocol.Identifiers.RevisionDigest.Equals(object obj) -> bool
+~override CraftSharingProtocol.Identifiers.StoreUri.Equals(object obj) -> bool
+~override CraftSharingProtocol.Identifiers.Timestamp.Equals(object obj) -> bool

@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using CraftSharingProtocol.Identifiers;
 
 namespace CraftSharingProtocol.Json;
 
@@ -36,10 +37,10 @@ public static class CanonicalJson
     /// Computes the SHA-256 digest of the canonical bytes of <paramref name="value"/>.
     /// </summary>
     /// <param name="value">The value.</param>
-    /// <returns>The digest as <c>sha256:</c> followed by 64 lowercase hex digits.</returns>
+    /// <returns>The digest, <c>sha256:</c> followed by 64 lowercase hex digits.</returns>
     /// <exception cref="ArgumentException">The value cannot be canonicalized; see <see cref="Serialize"/>.</exception>
-    public static string Sha256Digest(JsonNode? value) =>
-        "sha256:" + Convert.ToHexString(SHA256.HashData(Serialize(value))).ToLowerInvariant();
+    public static RevisionDigest Sha256Digest(JsonNode? value) =>
+        RevisionDigest.FromSha256(SHA256.HashData(Serialize(value)));
 
     /// <summary>
     /// Formats <paramref name="value"/> with the ECMAScript <c>Number::toString</c> layout used by RFC 8785.

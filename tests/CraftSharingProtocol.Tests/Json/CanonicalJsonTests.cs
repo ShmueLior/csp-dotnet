@@ -166,7 +166,7 @@ public sealed class CanonicalJsonTests
     public void Sha256Digest_HashesTheCanonicalBytes()
     {
         // SHA-256 of "{}".
-        Assert.Equal("sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", CanonicalJson.Sha256Digest(new JsonObject()));
+        Assert.Equal("sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", CanonicalJson.Sha256Digest(new JsonObject()).Value);
     }
 
     private static string Canonical(string json) =>
