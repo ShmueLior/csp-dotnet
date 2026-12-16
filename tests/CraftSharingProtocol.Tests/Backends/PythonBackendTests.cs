@@ -46,6 +46,12 @@ public sealed class PythonBackendTests : IAsyncLifetime
         _root = RealPath(_temp.Sub("root"));
         var builder = new StoreBuilder(Path.Combine(_root, "team"));
         WriteCrafts(builder);
+        if (!OperatingSystem.IsWindows())
+        {
+            // The Python backend refuses a .csp_store that grants access beyond its owner and group.
+            File.SetUnixFileMode(builder.Root, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+
         _native = new FileCraftStore([builder.Folder]);
         _store = _native.Stores[0];
 
