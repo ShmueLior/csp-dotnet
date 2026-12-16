@@ -3,16 +3,14 @@
 # part of an operation (for example parse_object:yaml). Remove a line when its
 # cases start running. The summary test fails if this list and the run differ.
 canonical_craft_document
-canonical_json
 content
 deprecate_with_stale_digest
 fetch_unpinned_asset
-index_digest
 index_history
 manifest_diff
 metadata
 metadata_history
-parse_object
+parse_object:yaml
 publish_pinned_asset
 retry_update
 revision

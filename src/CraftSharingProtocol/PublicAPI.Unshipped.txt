@@ -1,3 +1,10 @@
 #nullable enable
 CraftSharingProtocol.Spec.CspSpecification
 const CraftSharingProtocol.Spec.CspSpecification.Version = "0.19.0" -> string!
+CraftSharingProtocol.Json.CanonicalJson
+CraftSharingProtocol.Json.StrictJson
+const CraftSharingProtocol.Json.StrictJson.ManifestMaxBytes = 65536 -> int
+const CraftSharingProtocol.Json.StrictJson.MaxDepth = 64 -> int
+static CraftSharingProtocol.Json.CanonicalJson.Serialize(System.Text.Json.Nodes.JsonNode? value) -> byte[]!
+static CraftSharingProtocol.Json.CanonicalJson.Sha256Digest(System.Text.Json.Nodes.JsonNode? value) -> string!
+static CraftSharingProtocol.Json.StrictJson.ParseObject(System.ReadOnlySpan<byte> utf8, int maxBytes) -> System.Text.Json.Nodes.JsonObject!
