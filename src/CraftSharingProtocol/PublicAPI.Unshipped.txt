@@ -16,3 +16,5 @@ CraftSharingProtocol.Yaml.FrontmatterSplit.Body.get -> System.ReadOnlyMemory<byt
 CraftSharingProtocol.Yaml.FrontmatterSplit.Frontmatter.get -> System.ReadOnlyMemory<byte>
 static CraftSharingProtocol.Yaml.Frontmatter.ParseMapping(System.ReadOnlySpan<byte> yaml) -> System.Text.Json.Nodes.JsonObject!
 static CraftSharingProtocol.Yaml.Frontmatter.ParseMapping(System.ReadOnlySpan<byte> yaml, int maxBytes) -> System.Text.Json.Nodes.JsonObject!
+CraftSharingProtocol.Yaml.CanonicalCraftDocument
+static CraftSharingProtocol.Yaml.CanonicalCraftDocument.Encode(System.Text.Json.Nodes.JsonObject! metadata, string! body) -> byte[]!
