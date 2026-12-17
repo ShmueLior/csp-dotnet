@@ -321,3 +321,21 @@ static CraftSharingProtocol.Integrity.RevisionFile.operator ==(CraftSharingProto
 static CraftSharingProtocol.Integrity.RevisionVerifier.Verify(System.Collections.Generic.IEnumerable<CraftSharingProtocol.Integrity.RevisionFile!>! files, CraftSharingProtocol.Identifiers.RevisionDigest expectedDigest, bool requireComplete = true, CraftSharingProtocol.Identifiers.CraftId? expectedCraftId = null) -> CraftSharingProtocol.Integrity.VerifiedRevision!
 static CraftSharingProtocol.Integrity.RevisionVerifier.VerifyFetchProjection(System.Text.Json.Nodes.JsonObject! manifest, System.Text.Json.Nodes.JsonObject! metadata, string! contentText, CraftSharingProtocol.Identifiers.RevisionDigest selectedDigest, CraftSharingProtocol.Identifiers.CraftId? expectedCraftId = null) -> CraftSharingProtocol.Integrity.VerifiedRevision!
 static CraftSharingProtocol.Integrity.RevisionVerifier.VerifyManifest(System.ReadOnlySpan<byte> manifestBytes, CraftSharingProtocol.Identifiers.RevisionDigest expectedDigest) -> CraftSharingProtocol.Integrity.VerifiedManifest!
+CraftSharingProtocol.Identifiers.UserUri
+CraftSharingProtocol.Identifiers.UserUri.Equals(CraftSharingProtocol.Identifiers.UserUri other) -> bool
+CraftSharingProtocol.Identifiers.UserUri.Host.get -> string!
+CraftSharingProtocol.Identifiers.UserUri.UserName.get -> string!
+CraftSharingProtocol.Identifiers.UserUri.UserUri() -> void
+CraftSharingProtocol.Identifiers.UserUri.Value.get -> string!
+override CraftSharingProtocol.Identifiers.UserUri.ToString() -> string!
+static CraftSharingProtocol.Identifiers.UserUri.Parse(string! value) -> CraftSharingProtocol.Identifiers.UserUri
+static CraftSharingProtocol.Identifiers.UserUri.TryParse(string? value, out CraftSharingProtocol.Identifiers.UserUri result) -> bool
+CraftSharingProtocol.Model.DiscoveryLimits
+CraftSharingProtocol.Model.DiscoveryLimits.MaxBatchItems.get -> long
+CraftSharingProtocol.Model.DiscoveryLimits.MaxMessageBytes.get -> long
+static CraftSharingProtocol.Model.DiscoveryLimits.Parse(System.Text.Json.Nodes.JsonObject! json) -> CraftSharingProtocol.Model.DiscoveryLimits!
+static CraftSharingProtocol.Model.DiscoveryLimits.TryParse(System.Text.Json.Nodes.JsonObject! json, out CraftSharingProtocol.Model.DiscoveryLimits? result, out System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> bool
+override CraftSharingProtocol.Identifiers.UserUri.GetHashCode() -> int
+static CraftSharingProtocol.Identifiers.UserUri.operator !=(CraftSharingProtocol.Identifiers.UserUri left, CraftSharingProtocol.Identifiers.UserUri right) -> bool
+static CraftSharingProtocol.Identifiers.UserUri.operator ==(CraftSharingProtocol.Identifiers.UserUri left, CraftSharingProtocol.Identifiers.UserUri right) -> bool
+~override CraftSharingProtocol.Identifiers.UserUri.Equals(object obj) -> bool

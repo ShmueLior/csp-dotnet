@@ -11,7 +11,6 @@ retry_update
 revision:evidence
 schema:audience
 schema:backend_registration
-schema:common
 schema:craft_metadata
 schema:craft_metadata_published
 schema:crafts_catalog
