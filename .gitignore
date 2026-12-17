@@ -7,3 +7,6 @@ TestResults/
 .vs/
 .idea/
 *.tmp
+
+# McpProbe snapshot output on test failure
+*.received.json
