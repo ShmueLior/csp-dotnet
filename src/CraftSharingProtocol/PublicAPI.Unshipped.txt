@@ -249,3 +249,75 @@ static CraftSharingProtocol.Lifecycle.LifecyclePolicy.ForDiscovery(CraftSharingP
 static CraftSharingProtocol.Lifecycle.LifecyclePolicy.ForHeld(CraftSharingProtocol.Identifiers.StoreUri store, CraftSharingProtocol.Model.CraftIndex! index, CraftSharingProtocol.Identifiers.RevisionDigest revision) -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
 static CraftSharingProtocol.Lifecycle.LifecyclePolicy.ForHeld(CraftSharingProtocol.Model.CraftTombstone! tombstone) -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
 static CraftSharingProtocol.State.JsonFileConsumerStateStore.DefaultPath.get -> string!
+CraftSharingProtocol.Integrity.ManifestChange
+CraftSharingProtocol.Integrity.ManifestChange.<Clone>$() -> CraftSharingProtocol.Integrity.ManifestChange!
+CraftSharingProtocol.Integrity.ManifestChange.Changes.get -> CraftSharingProtocol.Integrity.ManifestFieldChanges
+CraftSharingProtocol.Integrity.ManifestChange.Changes.init -> void
+CraftSharingProtocol.Integrity.ManifestChange.Deconstruct(out string! Path, out CraftSharingProtocol.Integrity.ManifestFieldChanges Changes) -> void
+CraftSharingProtocol.Integrity.ManifestChange.Equals(CraftSharingProtocol.Integrity.ManifestChange? other) -> bool
+CraftSharingProtocol.Integrity.ManifestChange.ManifestChange(string! Path, CraftSharingProtocol.Integrity.ManifestFieldChanges Changes) -> void
+CraftSharingProtocol.Integrity.ManifestChange.Path.get -> string!
+CraftSharingProtocol.Integrity.ManifestChange.Path.init -> void
+CraftSharingProtocol.Integrity.ManifestDiff
+CraftSharingProtocol.Integrity.ManifestFieldChanges
+CraftSharingProtocol.Integrity.ManifestFieldChanges.Added = 1 -> CraftSharingProtocol.Integrity.ManifestFieldChanges
+CraftSharingProtocol.Integrity.ManifestFieldChanges.Executable = 32 -> CraftSharingProtocol.Integrity.ManifestFieldChanges
+CraftSharingProtocol.Integrity.ManifestFieldChanges.MediaType = 16 -> CraftSharingProtocol.Integrity.ManifestFieldChanges
+CraftSharingProtocol.Integrity.ManifestFieldChanges.None = 0 -> CraftSharingProtocol.Integrity.ManifestFieldChanges
+CraftSharingProtocol.Integrity.ManifestFieldChanges.Removed = 2 -> CraftSharingProtocol.Integrity.ManifestFieldChanges
+CraftSharingProtocol.Integrity.ManifestFieldChanges.Sha256 = 4 -> CraftSharingProtocol.Integrity.ManifestFieldChanges
+CraftSharingProtocol.Integrity.ManifestFieldChanges.Size = 8 -> CraftSharingProtocol.Integrity.ManifestFieldChanges
+CraftSharingProtocol.Integrity.RevisionFile
+CraftSharingProtocol.Integrity.RevisionFile.<Clone>$() -> CraftSharingProtocol.Integrity.RevisionFile!
+CraftSharingProtocol.Integrity.RevisionFile.Content.get -> System.ReadOnlyMemory<byte>
+CraftSharingProtocol.Integrity.RevisionFile.Content.init -> void
+CraftSharingProtocol.Integrity.RevisionFile.Deconstruct(out string! Path, out System.ReadOnlyMemory<byte> Content, out bool Executable) -> void
+CraftSharingProtocol.Integrity.RevisionFile.Equals(CraftSharingProtocol.Integrity.RevisionFile? other) -> bool
+CraftSharingProtocol.Integrity.RevisionFile.Executable.get -> bool
+CraftSharingProtocol.Integrity.RevisionFile.Executable.init -> void
+CraftSharingProtocol.Integrity.RevisionFile.Path.get -> string!
+CraftSharingProtocol.Integrity.RevisionFile.Path.init -> void
+CraftSharingProtocol.Integrity.RevisionFile.RevisionFile(string! Path, System.ReadOnlyMemory<byte> Content, bool Executable) -> void
+CraftSharingProtocol.Integrity.RevisionVerificationException
+CraftSharingProtocol.Integrity.RevisionVerificationException.Errors.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>!
+CraftSharingProtocol.Integrity.RevisionVerificationException.RevisionVerificationException(CraftSharingProtocol.Integrity.VerificationStep step, System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Model.ValidationError!>! errors) -> void
+CraftSharingProtocol.Integrity.RevisionVerificationException.Step.get -> CraftSharingProtocol.Integrity.VerificationStep
+CraftSharingProtocol.Integrity.RevisionVerifier
+CraftSharingProtocol.Integrity.VerificationStep
+CraftSharingProtocol.Integrity.VerificationStep.Content = 5 -> CraftSharingProtocol.Integrity.VerificationStep
+CraftSharingProtocol.Integrity.VerificationStep.Digest = 2 -> CraftSharingProtocol.Integrity.VerificationStep
+CraftSharingProtocol.Integrity.VerificationStep.FileIntegrity = 4 -> CraftSharingProtocol.Integrity.VerificationStep
+CraftSharingProtocol.Integrity.VerificationStep.FileSet = 3 -> CraftSharingProtocol.Integrity.VerificationStep
+CraftSharingProtocol.Integrity.VerificationStep.Manifest = 1 -> CraftSharingProtocol.Integrity.VerificationStep
+CraftSharingProtocol.Integrity.VerifiedManifest
+CraftSharingProtocol.Integrity.VerifiedManifest.Digest.get -> CraftSharingProtocol.Identifiers.RevisionDigest
+CraftSharingProtocol.Integrity.VerifiedManifest.IsListed(string! path) -> bool
+CraftSharingProtocol.Integrity.VerifiedManifest.Manifest.get -> CraftSharingProtocol.Model.CraftManifest!
+CraftSharingProtocol.Integrity.VerifiedManifest.ReadFileAsync(string! path, System.IO.Stream! stream, bool executable, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<byte[]!>!
+CraftSharingProtocol.Integrity.VerifiedManifest.VerifyAsset(string! path, System.ReadOnlySpan<byte> content, bool executable) -> void
+CraftSharingProtocol.Integrity.VerifiedManifest.VerifyFile(string! path, System.ReadOnlySpan<byte> content, bool executable) -> void
+CraftSharingProtocol.Integrity.VerifiedRevision
+CraftSharingProtocol.Integrity.VerifiedRevision.Assets.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.ReadOnlyMemory<byte>>!
+CraftSharingProtocol.Integrity.VerifiedRevision.Body.get -> string!
+CraftSharingProtocol.Integrity.VerifiedRevision.IsComplete.get -> bool
+CraftSharingProtocol.Integrity.VerifiedRevision.Manifest.get -> CraftSharingProtocol.Integrity.VerifiedManifest!
+CraftSharingProtocol.Integrity.VerifiedRevision.Metadata.get -> CraftSharingProtocol.Model.CraftMetadata!
+const CraftSharingProtocol.Integrity.RevisionVerifier.DocumentPath = "CRAFT.md" -> string!
+const CraftSharingProtocol.Integrity.RevisionVerifier.ManifestPath = "craft_manifest.json" -> string!
+const CraftSharingProtocol.Integrity.RevisionVerifier.MaxFileBytes = 16777216 -> long
+const CraftSharingProtocol.Integrity.RevisionVerifier.MaxManifestBytes = 65536 -> int
+const CraftSharingProtocol.Integrity.RevisionVerifier.MaxTotalBytes = 33554432 -> long
+override CraftSharingProtocol.Integrity.ManifestChange.Equals(object? obj) -> bool
+override CraftSharingProtocol.Integrity.ManifestChange.GetHashCode() -> int
+override CraftSharingProtocol.Integrity.ManifestChange.ToString() -> string!
+override CraftSharingProtocol.Integrity.RevisionFile.Equals(object? obj) -> bool
+override CraftSharingProtocol.Integrity.RevisionFile.GetHashCode() -> int
+override CraftSharingProtocol.Integrity.RevisionFile.ToString() -> string!
+static CraftSharingProtocol.Integrity.ManifestChange.operator !=(CraftSharingProtocol.Integrity.ManifestChange? left, CraftSharingProtocol.Integrity.ManifestChange? right) -> bool
+static CraftSharingProtocol.Integrity.ManifestChange.operator ==(CraftSharingProtocol.Integrity.ManifestChange? left, CraftSharingProtocol.Integrity.ManifestChange? right) -> bool
+static CraftSharingProtocol.Integrity.ManifestDiff.Compare(CraftSharingProtocol.Model.CraftManifest! previous, CraftSharingProtocol.Model.CraftManifest! current) -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Integrity.ManifestChange!>!
+static CraftSharingProtocol.Integrity.RevisionFile.operator !=(CraftSharingProtocol.Integrity.RevisionFile? left, CraftSharingProtocol.Integrity.RevisionFile? right) -> bool
+static CraftSharingProtocol.Integrity.RevisionFile.operator ==(CraftSharingProtocol.Integrity.RevisionFile? left, CraftSharingProtocol.Integrity.RevisionFile? right) -> bool
+static CraftSharingProtocol.Integrity.RevisionVerifier.Verify(System.Collections.Generic.IEnumerable<CraftSharingProtocol.Integrity.RevisionFile!>! files, CraftSharingProtocol.Identifiers.RevisionDigest expectedDigest, bool requireComplete = true, CraftSharingProtocol.Identifiers.CraftId? expectedCraftId = null) -> CraftSharingProtocol.Integrity.VerifiedRevision!
+static CraftSharingProtocol.Integrity.RevisionVerifier.VerifyFetchProjection(System.Text.Json.Nodes.JsonObject! manifest, System.Text.Json.Nodes.JsonObject! metadata, string! contentText, CraftSharingProtocol.Identifiers.RevisionDigest selectedDigest, CraftSharingProtocol.Identifiers.CraftId? expectedCraftId = null) -> CraftSharingProtocol.Integrity.VerifiedRevision!
+static CraftSharingProtocol.Integrity.RevisionVerifier.VerifyManifest(System.ReadOnlySpan<byte> manifestBytes, CraftSharingProtocol.Identifiers.RevisionDigest expectedDigest) -> CraftSharingProtocol.Integrity.VerifiedManifest!

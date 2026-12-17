@@ -2,15 +2,13 @@
 # A key is an operation name, or operation:detail when a handler supports only
 # part of an operation (for example parse_object:yaml). Remove a line when its
 # cases start running. The summary test fails if this list and the run differ.
-content
 deprecate_with_stale_digest
 fetch_unpinned_asset
-manifest_diff
 metadata
 metadata_history
 publish_pinned_asset
 retry_update
-revision
+revision:evidence
 schema:audience
 schema:backend_registration
 schema:common

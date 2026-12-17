@@ -25,9 +25,15 @@ public sealed class FrontmatterSplitTests
     }
 
     [Fact]
-    public void Split_ClosingDelimiterAtEof_HasEmptyBody()
+    public void Split_ClosingDelimiterWithoutLineEnding_Throws()
     {
-        var split = Frontmatter.Split(Bytes("---\nname: a\n---"));
+        Assert.Throws<FormatException>(() => Frontmatter.Split(Bytes("---\nname: a\n---")));
+    }
+
+    [Fact]
+    public void Split_ClosingDelimiterLineAtEof_HasEmptyBody()
+    {
+        var split = Frontmatter.Split(Bytes("---\nname: a\n---\n"));
 
         Assert.Equal("name: a\n", Text(split.Frontmatter));
         Assert.True(split.Body.IsEmpty);
@@ -134,14 +140,10 @@ public sealed class FrontmatterSplitTests
     }
 
     [Fact]
-    public void Split_NativeClosingDelimiterAtEof_HasEmptyBody()
+    public void Split_NativeClosingDelimiterAtEof_Throws()
     {
-        var bytes = NativeRevision("closing-delimiter-at-eof.md");
-
-        var split = Frontmatter.Split(bytes);
-
-        Assert.True(split.Body.IsEmpty);
-        Assert.Equal(bytes.Length - 4 - 3, split.Frontmatter.Length);
+        // craft_document.json closing-delimiter-at-eof: the closing delimiter needs a line ending even with an empty body.
+        Assert.Throws<FormatException>(() => Frontmatter.Split(NativeRevision("closing-delimiter-at-eof.md")));
     }
 
     [Fact]

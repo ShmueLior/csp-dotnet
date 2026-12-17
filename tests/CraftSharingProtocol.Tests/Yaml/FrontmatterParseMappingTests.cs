@@ -261,7 +261,6 @@ public sealed class FrontmatterParseMappingTests
 
     [Theory]
     [InlineData("CRAFT.md")]
-    [InlineData("closing-delimiter-at-eof.md")]
     [InlineData("missing-evidence.md")]
     [InlineData("root-evidence.md")]
     [InlineData("supporting-evidence.md")]
