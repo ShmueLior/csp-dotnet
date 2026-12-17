@@ -76,7 +76,7 @@ public sealed class GetCraftTests : IDisposable
             .HasField(ApprovalText.ApproveField, "boolean", true)
             .HasMessage(FakeBackend.Digest, StringComparison.Ordinal)
             .HasMessage(s_a.Value, StringComparison.Ordinal)
-            .HasMessage("--- full CRAFT.md ---\n---\ncsp_spec: \"0.19.0\"", StringComparison.Ordinal)
+            .HasMessage("--- full CRAFT.md ---\n```markdown\n---\ncsp_spec: \"0.19.0\"", StringComparison.Ordinal)
             .HasMessage("Step one.", StringComparison.Ordinal);
         var request = probe.Elicitation.Exchanges[0].Request;
         Assert.Single(request.RequestedSchema!.Properties);

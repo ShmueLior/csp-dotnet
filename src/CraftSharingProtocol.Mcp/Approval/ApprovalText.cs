@@ -13,7 +13,7 @@ internal static class ApprovalText
     /// <summary>The single required boolean in the elicitation form.</summary>
     internal const string ApproveField = "approve";
 
-    internal const string ApproveTitle = "I reviewed the full CRAFT.md above and approve this exact revision for agent use";
+    internal const string ApproveTitle = "let the AI agent read and follow this exact revision";
 
     internal const string NotApproved =
         "Not approved. The craft content was not returned. Ask the user to review it again if they want to use it.";
@@ -63,14 +63,32 @@ internal static class ApprovalText
                 : " (shown below as the canonical rendering of the verified frontmatter and the exact body)")
             .Append('\n')
             .Append("Control and invisible format characters are shown as <U+XXXX>.\n")
-            .Append("--- full CRAFT.md ---\n")
-            .Append(Visible(craft.Document));
-        if (!craft.Document.EndsWith('\n'))
+            .Append("--- full CRAFT.md ---\n");
+        var document = Visible(craft.Document);
+        var fence = Fence(document);
+        text.Append(fence).Append("markdown\n").Append(document);
+        if (!document.EndsWith('\n'))
         {
             text.Append('\n');
         }
 
-        return text.Append("--- end of CRAFT.md ---").ToString();
+        return text.Append(fence).Append("\n--- end of CRAFT.md ---").ToString();
+    }
+
+    /// <summary>
+    /// A backtick fence longer than the longest backtick run in <paramref name="content"/> (at least three), so the
+    /// content cannot close the fence and every part of it, comments and links included, renders as literal text.
+    /// </summary>
+    internal static string Fence(string content)
+    {
+        int longest = 0, run = 0;
+        foreach (var c in content)
+        {
+            run = c == '`' ? run + 1 : 0;
+            longest = Math.Max(longest, run);
+        }
+
+        return new string('`', Math.Max(3, longest + 1));
     }
 
     /// <summary>

@@ -24,7 +24,7 @@ public sealed class ToolSurfaceTests
     }
 
     [Fact]
-    public async Task Tools_AreReadOnlyNonDestructiveAndHaveOutputSchema()
+    public async Task Tools_AreNonDestructiveWithOutputSchema_AndOnlyGetCraftWrites()
     {
         await using var probe = await ToolTests.StartAsync(new FakeBackend(), FakeBackend.Store("a"));
         var tools = await probe.Client.ListToolsAsync();
@@ -32,7 +32,8 @@ public sealed class ToolSurfaceTests
         Assert.Equal(["csp_get_craft", "csp_list_stores", "csp_search_crafts"], tools.Select(t => t.Name).Order(StringComparer.Ordinal));
         foreach (var tool in tools)
         {
-            Assert.True(tool.ProtocolTool.Annotations?.ReadOnlyHint);
+            // csp_get_craft appends to the approval ledger, so it is not read-only.
+            Assert.Equal(tool.Name != "csp_get_craft", tool.ProtocolTool.Annotations?.ReadOnlyHint);
             Assert.False(tool.ProtocolTool.Annotations?.DestructiveHint);
             Assert.NotNull(tool.ProtocolTool.OutputSchema);
         }
@@ -50,7 +51,8 @@ public sealed class ToolSurfaceTests
         foreach (var tool in tools)
         {
             Assert.DoesNotContain(forbidden, f => tool.Name.Contains(f, StringComparison.OrdinalIgnoreCase));
-            Assert.True(tool.ProtocolTool.Annotations?.ReadOnlyHint);
+            Assert.Equal(tool.Name != "csp_get_craft", tool.ProtocolTool.Annotations?.ReadOnlyHint);
+            Assert.False(tool.ProtocolTool.Annotations?.DestructiveHint);
             var properties = tool.ProtocolTool.InputSchema.TryGetProperty("properties", out var p) ? p.EnumerateObject().Select(o => o.Name).ToList() : [];
             foreach (var property in properties)
             {
