@@ -17,6 +17,8 @@ Do not edit these files by hand. `tools/sync-spec.sh` writes them from the pinne
 | `0.19.0/LICENSE` | `LICENSE` |
 | `0.19.0/openrpc.json` | `specification/spec/openrpc.json` |
 | `0.19.0/schemas/` | `specification/spec/schemas/` |
+| `0.19.0/spec/` | `specification/spec/` prose: `data-model.md`, `protocol.md`, `client-requirements.md`, `protocol-errors.md`, `glossary.md` |
+| `0.19.0/docs/` | `specification/docs/MINIMAL.md`, `specification/docs/build-a-backend.md` |
 | `0.19.0/conformance/README.md` | `specification/conformance/README.md` |
 | `0.19.0/conformance/suite.schema.json` | `specification/conformance/suite.schema.json` |
 | `0.19.0/conformance/cases/` | `specification/conformance/cases/` |
