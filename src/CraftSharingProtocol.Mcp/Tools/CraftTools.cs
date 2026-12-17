@@ -158,8 +158,9 @@ internal sealed class CraftTools(McpConfig config, ICraftStoreBackend backend)
         store.Value,
         UntrustedText.Sanitize(hit.Name),
         hit.Kinds.Select(UntrustedText.Sanitize).ToList(),
-        // TODO(C6, PR #6): add revoked and replaced_by labels once the lifecycle types are merged.
         hit.Deprecated,
+        // C6 LifecycleLabels: the deprecated label and replaced_by successor labels. Revoked and deleted defaults are never listed.
+        (hit.LifecycleLabels ?? []).Select(UntrustedText.Sanitize).ToList(),
         UntrustedText.Sanitize(hit.Description),
         hit.Matches.Select(m => new MatchEntry(UntrustedText.Sanitize(m.Source), UntrustedText.Sanitize(m.Location), UntrustedText.Sanitize(m.Preview))).ToList());
 
@@ -194,6 +195,7 @@ internal sealed class CraftTools(McpConfig config, ICraftStoreBackend backend)
                 new("kinds", string.Join(", ", hit.Kinds)),
                 new("description", hit.Description),
             };
+            entries.AddRange(hit.LifecycleLabels.Select(l => new KeyValuePair<string, string?>("lifecycle label", l)));
             entries.AddRange(hit.Matches.Select(m => new KeyValuePair<string, string?>($"match {m.Source} {m.Location}", m.Preview)));
             text.Append(UntrustedText.Block(entries)).Append('\n');
         }

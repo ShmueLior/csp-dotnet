@@ -7,7 +7,7 @@ namespace CraftSharingProtocol.Mcp.Doctor;
 /// <summary>Checks the config and every configured store. Returns the number of errors.</summary>
 internal static class DoctorRunner
 {
-    internal static async Task<int> RunAsync(string configPath, ICraftStoreBackend backend, TextWriter output, CancellationToken cancellationToken)
+    internal static async Task<int> RunAsync(string configPath, Func<McpConfig, ICraftStoreBackend> backendFactory, TextWriter output, CancellationToken cancellationToken)
     {
         var errors = 0;
         var warnings = 0;
@@ -31,6 +31,7 @@ internal static class DoctorRunner
         }
 
         output.WriteLine($"OK    config {config.SourcePath} ({config.Stores.Count} store(s))");
+        var backend = backendFactory(config);
 
         foreach (var store in config.Stores)
         {

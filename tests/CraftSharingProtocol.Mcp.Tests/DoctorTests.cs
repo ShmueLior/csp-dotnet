@@ -26,7 +26,7 @@ public sealed class DoctorTests : IDisposable
     {
         using var output = new StringWriter();
         using var error = new StringWriter();
-        var exit = await Program.RunAsync(args, () => backend, output, error, TestContext.Current.CancellationToken);
+        var exit = await Program.RunAsync(args, new CliServices(_ => backend, () => throw new InvalidOperationException("doctor does not use the ledger"), TextReader.Null, () => false), output, error, TestContext.Current.CancellationToken);
         return (exit, output.ToString(), error.ToString());
     }
 

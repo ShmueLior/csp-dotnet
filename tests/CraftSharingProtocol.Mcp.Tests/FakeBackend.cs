@@ -18,9 +18,31 @@ internal sealed class FakeBackend : ICraftStoreBackend
 
     internal List<StoreSearchQuery> Queries { get; } = [];
 
+    internal Dictionary<CraftUri, FetchedCraft> Crafts { get; } = [];
+
+    internal Dictionary<CraftUri, CraftRefusedException> Refusals { get; } = [];
+
+    internal List<CraftUri> Fetched { get; } = [];
+
     internal static StoreUri Store(string name) => StoreUri.Parse("csp+file:///srv/" + name);
 
-    internal static CraftUri Pinned(StoreUri store, string id = Id1) => CraftUri.Parse(store.Value + "#" + id + "@" + Digest);
+    internal static CraftUri Pinned(StoreUri store, string id = Id1, string digest = Digest) => CraftUri.Parse(store.Value + "#" + id + "@" + digest);
+
+    /// <summary>A verified craft whose CRAFT.md has <paramref name="unknownKeys"/> unknown keys and a body of the given size.</summary>
+    internal static FetchedCraft Craft(CraftUri pinned, string body = "Do the thing.\n", int unknownKeys = 0, string lifecycle = "active", IReadOnlyList<string>? labels = null, string? reason = null)
+    {
+        var unknown = string.Concat(Enumerable.Range(0, unknownKeys).Select(i => $"x_secret_{i}: \"withheld value {i}\"\n"));
+        var document = $"---\ncsp_spec: \"0.19.0\"\nid: \"{pinned.Id.Value}\"\nname: \"Review helper\"\n{unknown}---\n{body}";
+        var details = new CraftDetails("Review helper", "Helps review.", ["procedure"], ["Code review"], [], ["review"], ["github.com/alice"], unknownKeys);
+        return new FetchedCraft(pinned, pinned.Revision!.Value, lifecycle, labels ?? [], reason, details, document, true,
+            System.Text.Encoding.UTF8.GetByteCount(document), body, ["scripts/check.sh"]);
+    }
+
+    internal FakeBackend WithCraft(FetchedCraft craft)
+    {
+        Crafts[craft.Craft] = craft;
+        return this;
+    }
 
     internal static CraftHit Hit(StoreUri store, string name = "Review helper", string description = "Helps review.", bool deprecated = false) =>
         new(Pinned(store), name, ["skill"], deprecated, description, [new MatchEvidence("metadata", "name", name)]);
@@ -53,5 +75,18 @@ internal sealed class FakeBackend : ICraftStoreBackend
         }
 
         return Task.FromResult(Results[store]);
+    }
+
+    public Task<FetchedCraft> FetchAsync(CraftUri craft, CancellationToken cancellationToken)
+    {
+        Fetched.Add(craft);
+        if (Refusals.TryGetValue(craft, out var refused))
+        {
+            throw refused;
+        }
+
+        return Crafts.TryGetValue(craft, out var fetched)
+            ? Task.FromResult(fetched)
+            : throw new InvalidOperationException("craft not found");
     }
 }
