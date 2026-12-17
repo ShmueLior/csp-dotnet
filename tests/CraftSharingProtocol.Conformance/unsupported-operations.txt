@@ -5,7 +5,6 @@
 content
 deprecate_with_stale_digest
 fetch_unpinned_asset
-index_history
 manifest_diff
 metadata
 metadata_history
