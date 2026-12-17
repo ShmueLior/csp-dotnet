@@ -480,3 +480,98 @@ const CraftSharingProtocol.Transport.UnavailableException.ErrorCode = 1009 -> in
 const CraftSharingProtocol.Transport.UnsupportedSpecVersionException.ErrorCode = 1005 -> int
 static CraftSharingProtocol.Transport.JsonRpcErrorException.Create(int code, string! rpcMessage, System.Text.Json.Nodes.JsonNode? errorData) -> CraftSharingProtocol.Transport.JsonRpcErrorException!
 static CraftSharingProtocol.Transport.StdioTransport.Start(CraftSharingProtocol.Transport.StdioTransportOptions! options) -> CraftSharingProtocol.Transport.StdioTransport!
+CraftSharingProtocol.FileStore.CraftFetchResult
+CraftSharingProtocol.FileStore.CraftFetchResult.Digest.get -> CraftSharingProtocol.Identifiers.RevisionDigest
+CraftSharingProtocol.FileStore.CraftFetchResult.Index.get -> CraftSharingProtocol.Model.CraftIndex!
+CraftSharingProtocol.FileStore.CraftFetchResult.Lifecycle.get -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
+CraftSharingProtocol.FileStore.CraftFetchResult.Revision.get -> CraftSharingProtocol.Integrity.VerifiedRevision!
+CraftSharingProtocol.FileStore.CraftFetchResult.Uri.get -> CraftSharingProtocol.Identifiers.CraftUri
+CraftSharingProtocol.FileStore.CraftListEntry
+CraftSharingProtocol.FileStore.CraftListEntry.Authors.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.FileStore.CraftListEntry.Deprecated.get -> bool
+CraftSharingProtocol.FileStore.CraftListEntry.Lifecycle.get -> CraftSharingProtocol.Lifecycle.LifecycleVerdict!
+CraftSharingProtocol.FileStore.CraftListEntry.Metadata.get -> CraftSharingProtocol.Model.CraftMetadata!
+CraftSharingProtocol.FileStore.CraftListEntry.PinnedUri.get -> CraftSharingProtocol.Identifiers.CraftUri
+CraftSharingProtocol.FileStore.CraftListEntry.Revision.get -> CraftSharingProtocol.Identifiers.RevisionDigest
+CraftSharingProtocol.FileStore.CraftListEntry.UpdatedAt.get -> CraftSharingProtocol.Identifiers.Timestamp
+CraftSharingProtocol.FileStore.CraftListEntry.Uri.get -> CraftSharingProtocol.Identifiers.CraftUri
+CraftSharingProtocol.FileStore.CraftMetadataMatch
+CraftSharingProtocol.FileStore.CraftMetadataMatch.Field.get -> string!
+CraftSharingProtocol.FileStore.CraftMetadataMatch.Text.get -> string!
+CraftSharingProtocol.FileStore.CraftSearchFailure
+CraftSharingProtocol.FileStore.CraftSearchFailure.Code.get -> CraftSharingProtocol.FileStore.CraftStoreErrorCode
+CraftSharingProtocol.FileStore.CraftSearchFailure.Message.get -> string!
+CraftSharingProtocol.FileStore.CraftSearchFailure.Store.get -> CraftSharingProtocol.Identifiers.StoreUri
+CraftSharingProtocol.FileStore.CraftSearchFilters
+CraftSharingProtocol.FileStore.CraftSearchFilters.Author.get -> string?
+CraftSharingProtocol.FileStore.CraftSearchFilters.Author.init -> void
+CraftSharingProtocol.FileStore.CraftSearchFilters.CraftSearchFilters() -> void
+CraftSharingProtocol.FileStore.CraftSearchFilters.Id.get -> CraftSharingProtocol.Identifiers.CraftId?
+CraftSharingProtocol.FileStore.CraftSearchFilters.Id.init -> void
+CraftSharingProtocol.FileStore.CraftSearchFilters.Kind.get -> string?
+CraftSharingProtocol.FileStore.CraftSearchFilters.Kind.init -> void
+CraftSharingProtocol.FileStore.CraftSearchFilters.Tag.get -> string?
+CraftSharingProtocol.FileStore.CraftSearchFilters.Tag.init -> void
+CraftSharingProtocol.FileStore.CraftSearchHit
+CraftSharingProtocol.FileStore.CraftSearchHit.Craft.get -> CraftSharingProtocol.FileStore.CraftListEntry!
+CraftSharingProtocol.FileStore.CraftSearchHit.Matches.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.FileStore.CraftMetadataMatch!>!
+CraftSharingProtocol.FileStore.CraftSearchHit.MatchesTruncated.get -> bool
+CraftSharingProtocol.FileStore.CraftSearchMatchMode
+CraftSharingProtocol.FileStore.CraftSearchMatchMode.Keywords = 0 -> CraftSharingProtocol.FileStore.CraftSearchMatchMode
+CraftSharingProtocol.FileStore.CraftSearchMatchMode.Phrase = 1 -> CraftSharingProtocol.FileStore.CraftSearchMatchMode
+CraftSharingProtocol.FileStore.CraftSearchQuery
+CraftSharingProtocol.FileStore.CraftSearchQuery.CaseSensitive.get -> bool
+CraftSharingProtocol.FileStore.CraftSearchQuery.CraftSearchQuery(string! text, CraftSharingProtocol.FileStore.CraftSearchMatchMode match = CraftSharingProtocol.FileStore.CraftSearchMatchMode.Keywords, bool caseSensitive = false) -> void
+CraftSharingProtocol.FileStore.CraftSearchQuery.Match.get -> CraftSharingProtocol.FileStore.CraftSearchMatchMode
+CraftSharingProtocol.FileStore.CraftSearchQuery.Text.get -> string!
+CraftSharingProtocol.FileStore.CraftSearchRequest
+CraftSharingProtocol.FileStore.CraftSearchRequest.CraftSearchRequest() -> void
+CraftSharingProtocol.FileStore.CraftSearchRequest.Filters.get -> CraftSharingProtocol.FileStore.CraftSearchFilters?
+CraftSharingProtocol.FileStore.CraftSearchRequest.Filters.init -> void
+CraftSharingProtocol.FileStore.CraftSearchRequest.Limit.get -> int
+CraftSharingProtocol.FileStore.CraftSearchRequest.Limit.init -> void
+CraftSharingProtocol.FileStore.CraftSearchRequest.Query.get -> CraftSharingProtocol.FileStore.CraftSearchQuery?
+CraftSharingProtocol.FileStore.CraftSearchRequest.Query.init -> void
+CraftSharingProtocol.FileStore.CraftSearchRequest.StoreUris.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Identifiers.StoreUri>?
+CraftSharingProtocol.FileStore.CraftSearchRequest.StoreUris.init -> void
+CraftSharingProtocol.FileStore.CraftSearchRequest.Target.get -> CraftSharingProtocol.FileStore.CraftSearchTarget
+CraftSharingProtocol.FileStore.CraftSearchRequest.Target.init -> void
+CraftSharingProtocol.FileStore.CraftSearchResult
+CraftSharingProtocol.FileStore.CraftSearchResult.Errors.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.FileStore.CraftSearchFailure!>!
+CraftSharingProtocol.FileStore.CraftSearchResult.Hits.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.FileStore.CraftSearchHit!>!
+CraftSharingProtocol.FileStore.CraftSearchResult.IsComplete.get -> bool
+CraftSharingProtocol.FileStore.CraftSearchResult.Skipped.get -> System.Collections.Generic.IReadOnlyList<string!>!
+CraftSharingProtocol.FileStore.CraftSearchTarget
+CraftSharingProtocol.FileStore.CraftSearchTarget.All = 2 -> CraftSharingProtocol.FileStore.CraftSearchTarget
+CraftSharingProtocol.FileStore.CraftSearchTarget.Content = 1 -> CraftSharingProtocol.FileStore.CraftSearchTarget
+CraftSharingProtocol.FileStore.CraftSearchTarget.Metadata = 0 -> CraftSharingProtocol.FileStore.CraftSearchTarget
+CraftSharingProtocol.FileStore.CraftStoreErrorCode
+CraftSharingProtocol.FileStore.CraftStoreErrorCode.InvalidParameter = 0 -> CraftSharingProtocol.FileStore.CraftStoreErrorCode
+CraftSharingProtocol.FileStore.CraftStoreErrorCode.InvalidStoredData = 2 -> CraftSharingProtocol.FileStore.CraftStoreErrorCode
+CraftSharingProtocol.FileStore.CraftStoreErrorCode.NotFound = 1 -> CraftSharingProtocol.FileStore.CraftStoreErrorCode
+CraftSharingProtocol.FileStore.CraftStoreErrorCode.PermissionDenied = 3 -> CraftSharingProtocol.FileStore.CraftStoreErrorCode
+CraftSharingProtocol.FileStore.CraftStoreErrorCode.Refused = 5 -> CraftSharingProtocol.FileStore.CraftStoreErrorCode
+CraftSharingProtocol.FileStore.CraftStoreErrorCode.Unavailable = 4 -> CraftSharingProtocol.FileStore.CraftStoreErrorCode
+CraftSharingProtocol.FileStore.CraftStoreException
+CraftSharingProtocol.FileStore.CraftStoreException.Code.get -> CraftSharingProtocol.FileStore.CraftStoreErrorCode
+CraftSharingProtocol.FileStore.CraftStoreException.CraftStoreException(CraftSharingProtocol.FileStore.CraftStoreErrorCode code, string! message, string? parameter = null, string? reason = null, CraftSharingProtocol.Lifecycle.LifecycleVerdict? lifecycle = null, System.Exception? innerException = null) -> void
+CraftSharingProtocol.FileStore.CraftStoreException.Lifecycle.get -> CraftSharingProtocol.Lifecycle.LifecycleVerdict?
+CraftSharingProtocol.FileStore.CraftStoreException.Parameter.get -> string?
+CraftSharingProtocol.FileStore.CraftStoreException.Reason.get -> string?
+CraftSharingProtocol.FileStore.FileCraftStore
+CraftSharingProtocol.FileStore.FileCraftStore.Fetch(CraftSharingProtocol.Identifiers.CraftUri craft) -> CraftSharingProtocol.FileStore.CraftFetchResult!
+CraftSharingProtocol.FileStore.FileCraftStore.FileCraftStore(System.Collections.Generic.IEnumerable<string!>! storePaths, CraftSharingProtocol.State.IConsumerStateStore? consumerState = null) -> void
+CraftSharingProtocol.FileStore.FileCraftStore.List(CraftSharingProtocol.Identifiers.StoreUri store) -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.FileStore.CraftListEntry!>!
+CraftSharingProtocol.FileStore.FileCraftStore.Resolve(CraftSharingProtocol.Identifiers.StoreUri store) -> CraftSharingProtocol.Model.StoreMetadata!
+CraftSharingProtocol.FileStore.FileCraftStore.Search(CraftSharingProtocol.FileStore.CraftSearchRequest! request) -> CraftSharingProtocol.FileStore.CraftSearchResult!
+CraftSharingProtocol.FileStore.FileCraftStore.Stores.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Identifiers.StoreUri>!
+CraftSharingProtocol.FileStore.ICraftStoreBackend
+CraftSharingProtocol.FileStore.ICraftStoreBackend.Fetch(CraftSharingProtocol.Identifiers.CraftUri craft) -> CraftSharingProtocol.FileStore.CraftFetchResult!
+CraftSharingProtocol.FileStore.ICraftStoreBackend.List(CraftSharingProtocol.Identifiers.StoreUri store) -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.FileStore.CraftListEntry!>!
+CraftSharingProtocol.FileStore.ICraftStoreBackend.Resolve(CraftSharingProtocol.Identifiers.StoreUri store) -> CraftSharingProtocol.Model.StoreMetadata!
+CraftSharingProtocol.FileStore.ICraftStoreBackend.Search(CraftSharingProtocol.FileStore.CraftSearchRequest! request) -> CraftSharingProtocol.FileStore.CraftSearchResult!
+CraftSharingProtocol.FileStore.ICraftStoreBackend.Stores.get -> System.Collections.Generic.IReadOnlyList<CraftSharingProtocol.Identifiers.StoreUri>!
+const CraftSharingProtocol.FileStore.CraftSearchResult.ResultLimit = "result_limit" -> string!
+const CraftSharingProtocol.FileStore.FileCraftStore.StoreDirectory = ".csp_store" -> string!
+static CraftSharingProtocol.FileStore.FileCraftStore.GetStoreUri(string! path) -> CraftSharingProtocol.Identifiers.StoreUri
+CraftSharingProtocol.FileStore.CraftSearchFailure.Craft.get -> CraftSharingProtocol.Identifiers.CraftId?
