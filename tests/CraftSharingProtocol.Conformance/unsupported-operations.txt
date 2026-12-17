@@ -4,15 +4,8 @@
 # cases start running. The summary test fails if this list and the run differ.
 deprecate_with_stale_digest
 fetch_unpinned_asset
-metadata
-metadata_history
 publish_pinned_asset
 retry_update
-revision:evidence
-schema:audience
 schema:backend_registration
-schema:craft_metadata
-schema:craft_metadata_published
 schema:crafts_catalog
-schema:evidence
 schema:integrity_manifest

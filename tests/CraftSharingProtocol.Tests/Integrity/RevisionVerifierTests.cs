@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using CraftSharingProtocol.Identifiers;
 using CraftSharingProtocol.Integrity;
 using CraftSharingProtocol.Json;
+using CraftSharingProtocol.Tests.Yaml;
 
 namespace CraftSharingProtocol.Tests.Integrity;
 
@@ -95,6 +96,30 @@ public sealed class RevisionVerifierTests
 
         Assert.Equal(VerificationStep.Digest, Fails(files, builder.Digest()).Step);
         Assert.True(RevisionVerifier.Verify(files, RevisionBuilder.Digest(spaced)).IsComplete);
+    }
+
+    [Fact]
+    public void Verify_EvidenceFileListedInManifest_Passes()
+    {
+        var builder = new RevisionBuilder { DocumentBytes = FrontmatterSplitTests.NativeRevision("supporting-evidence.md") }
+            .Asset("skills/helper.skill", "helper");
+
+        var revision = RevisionVerifier.Verify(builder.Files(), builder.Digest());
+
+        Assert.Equal(["skills/helper.skill"], revision.Metadata.EvidenceFilePaths);
+    }
+
+    [Fact]
+    public void Verify_EvidenceFileNotListedInManifest_FailsOnContent()
+    {
+        var builder = new RevisionBuilder { DocumentBytes = FrontmatterSplitTests.NativeRevision("supporting-evidence.md") };
+
+        var ex = Fails(builder.Files(), builder.Digest());
+
+        Assert.Equal(VerificationStep.Content, ex.Step);
+        var error = Assert.Single(ex.Errors);
+        Assert.Equal("data-model.md#evidence-references", error.Rule);
+        Assert.Equal("/evidence/0/references/0/value", error.JsonPointer);
     }
 
     [Fact]

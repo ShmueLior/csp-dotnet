@@ -66,6 +66,9 @@ internal static partial class Lexical
         return true;
     }
 
+    /// <summary>The ECMAScript pattern <c>\S</c>: at least one character that is not white space.</summary>
+    public static bool HasNonWhiteSpace(string value) => value.Any(c => !IsEcmaWhiteSpace(c));
+
     /// <summary>The values are unique under ordinal comparison.</summary>
     public static bool AreUnique(IReadOnlyList<string> values) => values.Distinct(StringComparer.Ordinal).Count() == values.Count;
 

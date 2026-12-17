@@ -18,9 +18,6 @@ internal sealed class RevisionHandler : IOperationHandler
 
 internal static class RevisionCases
 {
-    // Metadata fields the CraftMetadata subset rejects as not understood; full semantics come with C12.
-    private static readonly string[] _unsupportedFieldRules = ["data-model.md#evidence"];
-
     public static CaseOutcome Run(string operation, ConformanceCase testCase, CaseContext context, bool requireComplete)
     {
         var input = testCase.Input;
@@ -39,14 +36,8 @@ internal static class RevisionCases
             RevisionVerifier.Verify(files, digest, requireComplete);
             return CaseOutcome.Executed(true);
         }
-        catch (RevisionVerificationException ex)
+        catch (RevisionVerificationException)
         {
-            if (ex.Step == VerificationStep.Content && ex.Errors.FirstOrDefault(e => _unsupportedFieldRules.Contains(e.Rule)) is { } unsupported)
-            {
-                var field = unsupported.JsonPointer.TrimStart('/');
-                return CaseOutcome.Unsupported($"{operation}:{field}", $"Craft metadata '{field}' needs full metadata semantics (C12).");
-            }
-
             return CaseOutcome.Executed(false);
         }
     }
