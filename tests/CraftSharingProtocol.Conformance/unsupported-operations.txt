@@ -6,7 +6,6 @@ deprecate_with_stale_digest
 fetch_unpinned_asset
 publish_pinned_asset
 retry_update
-revision:evidence
 schema:backend_registration
 schema:crafts_catalog
 schema:integrity_manifest

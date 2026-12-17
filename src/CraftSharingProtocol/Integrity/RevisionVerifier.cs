@@ -35,6 +35,7 @@ public static class RevisionVerifier
     private const string ManifestRule = "data-model.md#manifests-and-paths";
     private const string DigestRule = "data-model.md#digest-and-verification";
     private const string LayoutRule = "data-model.md#revision-layout";
+    private const string EvidenceRule = "data-model.md#evidence-references";
 
     /// <summary>
     /// Runs steps 1 and 2 on exact manifest bytes: size limit, strict parse, shape, paths, total declared size and
@@ -141,6 +142,7 @@ public static class RevisionVerifier
         // Step 5: metadata and content.
         var document = list.Find(f => f.Path == DocumentPath)!;
         var (metadata, body) = CraftContent.Validate(document.Content, expectedCraftId);
+        CheckEvidenceFiles(metadata, manifest);
         var assets = new Dictionary<string, ReadOnlyMemory<byte>>(StringComparer.Ordinal);
         foreach (var file in list)
         {
@@ -151,6 +153,29 @@ public static class RevisionVerifier
         }
 
         return new VerifiedRevision(manifest, metadata, body, requireComplete, assets);
+    }
+
+    // Every file evidence reference must name a file listed in the manifest of the owning revision.
+    private static void CheckEvidenceFiles(CraftMetadata metadata, VerifiedManifest manifest)
+    {
+        List<ValidationError> errors = [];
+        for (var i = 0; i < metadata.Evidence.Count; i++)
+        {
+            var references = metadata.Evidence[i].References;
+            for (var j = 0; j < references.Count; j++)
+            {
+                if (references[j] is { Type: "file" } reference && !manifest.IsListed(reference.Value))
+                {
+                    var pointer = ResourceReader.Pointer(ResourceReader.ItemPointer(ResourceReader.Pointer(ResourceReader.ItemPointer("/evidence", i), "references"), j), "value");
+                    errors.Add(new ValidationError(EvidenceRule, pointer, $"The evidence file '{reference.Value}' is not listed in the manifest."));
+                }
+            }
+        }
+
+        if (errors.Count > 0)
+        {
+            throw new RevisionVerificationException(VerificationStep.Content, errors);
+        }
     }
 
     /// <summary>
