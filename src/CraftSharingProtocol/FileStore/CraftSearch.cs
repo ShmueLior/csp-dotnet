@@ -112,18 +112,25 @@ public sealed class CraftSearchHit
     public bool MatchesTruncated { get; }
 }
 
-/// <summary>A store that failed during search. Its hits are discarded.</summary>
+/// <summary>
+/// A store or a single Craft that failed during search. A failed store's hits are discarded; a failed Craft is
+/// skipped and the store's other Crafts are kept.
+/// </summary>
 public sealed class CraftSearchFailure
 {
-    internal CraftSearchFailure(StoreUri store, CraftStoreErrorCode code, string message)
+    internal CraftSearchFailure(StoreUri store, CraftStoreErrorCode code, string message, CraftId? craft = null)
     {
         Store = store;
         Code = code;
         Message = message;
+        Craft = craft;
     }
 
-    /// <summary>The failed store.</summary>
+    /// <summary>The store.</summary>
     public StoreUri Store { get; }
+
+    /// <summary>The failed Craft (its <c>crafts/&lt;id&gt;/</c> directory), or <see langword="null"/> when the whole store failed.</summary>
+    public CraftId? Craft { get; }
 
     /// <summary>The error code.</summary>
     public CraftStoreErrorCode Code { get; }
@@ -151,7 +158,7 @@ public sealed class CraftSearchResult
     /// <summary>Omission reasons: exactly one <see cref="ResultLimit"/> when the limit omitted matches.</summary>
     public IReadOnlyList<string> Skipped { get; }
 
-    /// <summary>Failed stores.</summary>
+    /// <summary>Failed stores and Crafts.</summary>
     public IReadOnlyList<CraftSearchFailure> Errors { get; }
 
     /// <summary><see langword="true"/> when nothing was omitted, so an empty <see cref="Hits"/> establishes absence within the scope.</summary>

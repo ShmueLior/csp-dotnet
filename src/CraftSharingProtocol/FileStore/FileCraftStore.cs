@@ -79,12 +79,23 @@ public sealed class FileCraftStore : ICraftStoreBackend
     }
 
     /// <inheritdoc/>
-    /// <remarks>Tombstoned Crafts and Crafts whose default revision is revoked or deleted are not listed.</remarks>
+    /// <remarks>
+    /// Tombstoned Crafts and Crafts whose default revision is revoked or deleted are not listed. A list result has
+    /// no error channel, so a broken Craft fails the call with <see cref="CraftStoreErrorCode.InvalidStoredData"/>
+    /// naming that Craft (protocol 3.3.1) rather than being dropped silently.
+    /// </remarks>
     public IReadOnlyList<CraftListEntry> List(StoreUri store)
     {
         using var reader = Open(store);
         reader.ReadMetadata();
-        var entries = reader.ReadCatalog(onlyId: null);
+        var failures = new List<(CraftId Craft, CraftStoreException Error)>();
+        var entries = reader.ReadCatalog(onlyId: null, failures);
+        if (failures.Count > 0)
+        {
+            var (craft, error) = failures[0];
+            throw new CraftStoreException(error.Code, $"Craft {craft}: {error.Message}", innerException: error);
+        }
+
         entries.Sort((a, b) =>
         {
             var result = MetadataSearch.CompareCodePoints(a.Metadata.Name, b.Metadata.Name);
@@ -117,11 +128,12 @@ public sealed class FileCraftStore : ICraftStoreBackend
         foreach (var store in scope)
         {
             List<MetadataSearch.Scored> storeHits = [];
+            var failures = new List<(CraftId Craft, CraftStoreException Error)>();
             try
             {
                 using var reader = Open(store);
                 reader.ReadMetadata();
-                foreach (var entry in reader.ReadCatalog(request.Filters?.Id))
+                foreach (var entry in reader.ReadCatalog(request.Filters?.Id, failures))
                 {
                     if (MetadataSearch.PassesFilters(entry, request.Filters) && MetadataSearch.Match(query, entry) is { } hit)
                     {
@@ -135,6 +147,8 @@ public sealed class FileCraftStore : ICraftStoreBackend
                 continue;
             }
 
+            // A broken Craft is reported on its own; the store's good Crafts are kept.
+            errors.AddRange(failures.Select(f => new CraftSearchFailure(store, f.Error.Code, f.Error.Message, f.Craft)));
             scored.AddRange(storeHits.Where(h => seen.Add(h.Hit.Craft.Uri)));
         }
 
@@ -278,8 +292,11 @@ public sealed class FileCraftStore : ICraftStoreBackend
                 : throw new CraftStoreException(CraftStoreErrorCode.InvalidStoredData, $"{MetadataFile}: uri {metadata.Uri} is not the canonical location {store}.");
         }
 
-        /// <summary>Eligible catalog entries: indexed Crafts whose default revision is discoverable, verified.</summary>
-        public List<CraftListEntry> ReadCatalog(CraftId? onlyId)
+        /// <summary>
+        /// Eligible catalog entries: indexed Crafts whose default revision is discoverable, verified. A Craft whose
+        /// index or default revision fails is added to <paramref name="failures"/> and skipped.
+        /// </summary>
+        public List<CraftListEntry> ReadCatalog(CraftId? onlyId, List<(CraftId Craft, CraftStoreException Error)> failures)
         {
             var entries = new List<CraftListEntry>();
             foreach (var id in CraftIds())
@@ -289,25 +306,40 @@ public sealed class FileCraftStore : ICraftStoreBackend
                     continue;
                 }
 
-                var (index, _) = ReadIndex(id);
-                if (index is null)
+                try
                 {
-                    continue;
+                    if (ReadEntry(id) is { } entry)
+                    {
+                        entries.Add(entry);
+                    }
                 }
-
-                // Eligibility before payloads: a revoked or deleted default is never shown.
-                var verdict = LifecyclePolicy.ForDiscovery(store, index);
-                if (verdict.Decision == LifecycleDecision.Refused)
+                catch (CraftStoreException ex)
                 {
-                    continue;
+                    failures.Add((id, ex));
                 }
-
-                var revision = ReadRevision(id, index.DefaultRevisionDigest);
-                var authors = revision.Metadata.Provenance.Select(p => p.By).Distinct(StringComparer.Ordinal).ToArray();
-                entries.Add(new CraftListEntry(CraftUri.Parse($"{store}#{id}"), index.DefaultRevisionDigest, revision.Metadata, authors, index.UpdatedAt, verdict));
             }
 
             return entries;
+        }
+
+        private CraftListEntry? ReadEntry(CraftId id)
+        {
+            var (index, _) = ReadIndex(id);
+            if (index is null)
+            {
+                return null;
+            }
+
+            // Eligibility before payloads: a revoked or deleted default is never shown.
+            var verdict = LifecyclePolicy.ForDiscovery(store, index);
+            if (verdict.Decision == LifecycleDecision.Refused)
+            {
+                return null;
+            }
+
+            var revision = ReadRevision(id, index.DefaultRevisionDigest);
+            var authors = revision.Metadata.Provenance.Select(p => p.By).Distinct(StringComparer.Ordinal).ToArray();
+            return new CraftListEntry(CraftUri.Parse($"{store}#{id}"), index.DefaultRevisionDigest, revision.Metadata, authors, index.UpdatedAt, verdict);
         }
 
         /// <summary>Reads <c>crafts/&lt;id&gt;/craft_index.json</c> as an index or a tombstone.</summary>

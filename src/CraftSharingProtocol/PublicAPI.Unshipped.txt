@@ -574,3 +574,4 @@ CraftSharingProtocol.FileStore.ICraftStoreBackend.Stores.get -> System.Collectio
 const CraftSharingProtocol.FileStore.CraftSearchResult.ResultLimit = "result_limit" -> string!
 const CraftSharingProtocol.FileStore.FileCraftStore.StoreDirectory = ".csp_store" -> string!
 static CraftSharingProtocol.FileStore.FileCraftStore.GetStoreUri(string! path) -> CraftSharingProtocol.Identifiers.StoreUri
+CraftSharingProtocol.FileStore.CraftSearchFailure.Craft.get -> CraftSharingProtocol.Identifiers.CraftId?

@@ -109,8 +109,39 @@ public sealed class FileCraftStoreTests : IDisposable
         var result = backend.Search(new CraftSearchRequest { Query = new CraftSearchQuery("craft") });
         Assert.Equal(["good-craft"], result.Hits.Select(h => h.Craft.Metadata.Name));
         var error = Assert.Single(result.Errors);
-        Assert.Equal((badStore, CraftStoreErrorCode.InvalidStoredData), (error.Store, error.Code));
+        Assert.Equal((badStore, (CraftId?)_a, CraftStoreErrorCode.InvalidStoredData), (error.Store, error.Craft, error.Code));
         Assert.False(result.IsComplete);
+    }
+
+    [Fact]
+    public void CorruptCraftNextToGoodOnes_IsReportedAloneAndGoodOnesAreKept()
+    {
+        var store = new StoreBuilder(_temp.Path);
+        var good1 = store.Revision(_a, StoreBuilder.Metadata(_a, "good-one", "Fine craft."));
+        store.WriteIndex(_a, StoreBuilder.Index(_a, good1));
+        var good2 = store.Revision(SampleStore.Deploy, StoreBuilder.Metadata(SampleStore.Deploy, "good-two", "Fine craft."));
+        store.WriteIndex(SampleStore.Deploy, StoreBuilder.Index(SampleStore.Deploy, good2));
+        var corrupt = store.Revision(_b, StoreBuilder.Metadata(_b, "corrupt-one", "Fine craft."));
+        store.WriteIndex(_b, StoreBuilder.Index(_b, corrupt));
+        var manifest = store.PathOf($"crafts/{_b}/revisions/{corrupt.Hex}/craft_manifest.json");
+        File.WriteAllText(manifest, File.ReadAllText(manifest).Replace("\"size\":", "\"size\": ", StringComparison.Ordinal));
+        var backend = new FileCraftStore([store.Folder]);
+
+        var browse = backend.Search(new CraftSearchRequest());
+        var query = backend.Search(new CraftSearchRequest { Query = new CraftSearchQuery("craft") });
+
+        foreach (var result in new[] { browse, query })
+        {
+            Assert.Equal(["good-one", "good-two"], result.Hits.Select(h => h.Craft.Metadata.Name).Order(StringComparer.Ordinal));
+            var error = Assert.Single(result.Errors);
+            Assert.Equal((backend.Stores[0], (CraftId?)_b, CraftStoreErrorCode.InvalidStoredData), (error.Store, error.Craft, error.Code));
+            Assert.Contains("verification failed", error.Message, StringComparison.Ordinal);
+            Assert.False(result.IsComplete);
+        }
+
+        var list = Assert.Throws<CraftStoreException>(() => backend.List(backend.Stores[0]));
+        Assert.Contains(_b.Value, list.Message, StringComparison.Ordinal);
+        Assert.Equal("good-one", backend.Fetch(CraftUri.Parse($"{backend.Stores[0]}#{_a}")).Revision.Metadata.Name);
     }
 
     [Fact]
