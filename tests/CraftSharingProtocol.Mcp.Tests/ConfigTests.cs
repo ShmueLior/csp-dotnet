@@ -38,6 +38,17 @@ public sealed class ConfigTests
         Assert.Contains(expected, e.Message, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("csp+file:///C:/stores/a", "csp+file:///C%3A/stores/a")]
+    [InlineData("csp+file:/d:/x", "csp+file:///d%3A/x")]
+    [InlineData("CSP+FILE://localhost/E:/x/y", "csp+file:///E%3A/x/y")]
+    public void Parse_WindowsDriveColon_NormalizesToPercentEncoding(string store, string expected)
+    {
+        var json = System.Text.Json.JsonSerializer.Serialize(new { stores = new[] { store } });
+        var config = McpConfig.Parse(json, "c.json");
+        Assert.Equal(expected, Assert.Single(config.Stores).Value);
+    }
+
     [Fact]
     public void Parse_CollectsEveryProblem()
     {

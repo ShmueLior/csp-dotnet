@@ -27,6 +27,14 @@ public sealed class ApprovalTextTests
         Assert.True(fence.Length > longestInner);
     }
 
+    [Fact]
+    public void NotApproved_TellsAgentItCanCallGetCraftAgain()
+    {
+        Assert.Contains("csp_get_craft again", ApprovalText.NotApproved, StringComparison.Ordinal);
+        Assert.Contains("review and approve", ApprovalText.NotApproved, StringComparison.Ordinal);
+        Assert.Contains("not returned", ApprovalText.NotApproved, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData("no backticks", 3)]
     [InlineData("a ``two`` b", 3)]
