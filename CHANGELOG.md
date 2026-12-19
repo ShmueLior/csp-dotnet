@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.19.0-preview.1
+
+First public preview. Not published yet.
+
 ### Added
 
 - Solution scaffold: `CraftSharingProtocol` SDK and `CraftSharingProtocol.Mcp` tool projects (placeholders), three test projects, central package management and CI on Ubuntu, Windows and macOS.
@@ -23,3 +27,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - Vendored the CSP 0.19.0 spec prose (`spec/`, `docs/MINIMAL.md`, `docs/build-a-backend.md`) so units can read it from the repo.
 - `csp_get_craft` and the approval gate: a craft's guide text is returned only after a human reviewed the full `CRAFT.md` bound to that exact revision digest, through MCP form elicitation or the new `craft-sharing-mcp review <pinned CraftUri>` command (interactive terminal required). Approvals go to an append-only ledger under LocalApplicationData/csp-dotnet/. Revoked and deleted crafts are refused before any approval. There is no approve tool. `serve`, `doctor` and `review` now use the native file-store reader, and search hits carry lifecycle labels.
 - Stdio backend client (`CraftSharingProtocol.Backends`): `StdioCraftStore` implements `ICraftStoreBackend` over `JsonRpcConnection` with an `rpc.discover` gate on the 0.19 minor, resolve with digest and canonical URI checks, paged list, metadata search, fetch verified with `RevisionVerifier.VerifyFetchProjection`, consumer state and lifecycle, and inline asset fetch. Backend registrations (`StdioBackendRegistration` from the registration schema, `FileBackendRegistration` for the native reader) and `BackendRegistry` reject overlapping scopes, match prefixes at path boundaries and raise `UnsupportedSchemeException` before dispatch. A CI interop job runs end-to-end and search parity tests against the upstream Python file backend at the pinned spec commit.
+- NuGet packaging for both packages (Apache-2.0 metadata, README, symbol packages) and `craft-sharing-mcp` as a .NET tool.
+- Public docs: README with install, quickstart, host setup for Claude Code, VS Code, Cursor and Claude Desktop, the verified host table and the approval and security model; `SECURITY.md` and `CONTRIBUTING.md`.
+
+### Changed
+
+- `not_approved` now tells the agent that the decline is not final and that it can call `csp_get_craft` again to show the approval form if the user wants to review and approve the craft.
+- A store whose `csp_store.json` `uri` has a plain Windows drive colon (`csp+file:///C:/...`) now fails with a hint that shows the canonical `%3A` spelling (`csp+file:///C%3A/...`). `doctor`, `serve` and `review` show it.

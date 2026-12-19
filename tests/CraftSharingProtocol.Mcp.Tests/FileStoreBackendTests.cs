@@ -134,4 +134,21 @@ public sealed class FileStoreBackendTests : IDisposable
 
         Assert.NotNull(backend);
     }
+
+    [Fact]
+    public async Task Doctor_StoreMetadataWithDriveColon_ShowsPercentEncodedHint()
+    {
+        var metadataPath = Path.Combine(_folder, ".csp_store", "csp_store.json");
+        var metadata = File.ReadAllText(metadataPath).Replace(JsonSerializer.Serialize(_store.Value), "\"csp+file:///C:/stores/sample\"", StringComparison.Ordinal);
+        File.WriteAllText(metadataPath, metadata);
+        var configPath = Path.Combine(_dir, "config.json");
+        File.WriteAllText(configPath, JsonSerializer.Serialize(new { stores = new[] { _store.Value } }));
+        using var output = new StringWriter();
+
+        var errors = await Doctor.DoctorRunner.RunAsync(configPath, FileStoreBackend.Create, output, TestContext.Current.CancellationToken);
+
+        Assert.Equal(1, errors);
+        Assert.Contains("canonical spelling", output.ToString(), StringComparison.Ordinal);
+        Assert.Contains("'csp+file:///C%3A/stores/sample'", output.ToString(), StringComparison.Ordinal);
+    }
 }

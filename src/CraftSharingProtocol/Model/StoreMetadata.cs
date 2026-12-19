@@ -79,11 +79,35 @@ public sealed class StoreMetadata
     internal static bool IsCanonicalUri(string value) =>
         StoreUri.TryParse(value, out var uri) && uri.Value == value && !uri.Scheme.Any(char.IsAsciiLetterUpper);
 
+    /// <summary>
+    /// The expected spelling of the <c>uri</c> member. A <c>csp+file</c> URI with a Windows drive colon, such as
+    /// <c>csp+file:///C:/stores/a</c>, gets a hint with its canonical <c>%3A</c> spelling.
+    /// </summary>
+    private static string CanonicalUriExpectation(JsonNode? node)
+    {
+        const string Expected = "a StoreUri in canonical spelling";
+        if (node is not JsonValue value || !value.TryGetValue<string>(out var text)
+            || !StoreUri.TryParse(text, out var uri) || uri.Scheme != "csp+file" || uri.Value == text)
+        {
+            return Expected;
+        }
+
+        // csp+file:///X%3A or csp+file:///X%3A/...: a single drive letter, written with a plain colon in the input.
+        const string Prefix = "csp+file:///";
+        var path = uri.Value.AsSpan(Prefix.Length);
+        var isDrive = uri.Value.StartsWith(Prefix, StringComparison.Ordinal) && path.Length >= 4
+            && char.IsAsciiLetter(path[0]) && path[1..4].SequenceEqual("%3A") && (path.Length == 4 || path[4] == '/')
+            && text.Contains(path[0] + ":", StringComparison.Ordinal);
+        return isDrive
+            ? $"{Expected}. A Windows drive colon is written as %3A: use '{uri.Value}'"
+            : Expected;
+    }
+
     private static StoreMetadata? Read(JsonObject json, ResourceReader reader)
     {
         reader.RejectUnknown(json, string.Empty, Rule, "csp_spec", "uri", "name", "description", "guidelines", "tags", "curator");
         var spec = reader.GetSpecVersion(json);
-        var uriText = reader.GetString(json, "uri", string.Empty, Rules.StoreUri, check: IsCanonicalUri, expected: "a StoreUri in canonical spelling");
+        var uriText = reader.GetString(json, "uri", string.Empty, Rules.StoreUri, check: IsCanonicalUri, expected: CanonicalUriExpectation(json["uri"]));
         var name = reader.GetString(json, "name", string.Empty, Rule, check: Lexical.IsCraftName, expected: "a lowercase name such as alice-dev");
         var description = reader.GetString(json, "description", string.Empty, Rule);
         var guidelines = reader.GetString(json, "guidelines", string.Empty, Rule);

@@ -136,6 +136,37 @@ public sealed class ModelTests
         Assert.Equal(new ValidationError("data-model.md#store-uri", "/uri", "Must be a StoreUri in canonical spelling."), Assert.Single(errors));
     }
 
+    [Theory]
+    [InlineData("csp+file:///C:/stores/a", "csp+file:///C%3A/stores/a")]
+    [InlineData("csp+file:///c:", "csp+file:///c%3A")]
+    [InlineData("csp+file://localhost/D:/x", "csp+file:///D%3A/x")]
+    public void StoreMetadata_DriveColon_HintsPercentEncodedSpelling(string uri, string canonical)
+    {
+        var json = Parse(Store);
+        json["uri"] = uri;
+
+        var errors = Invalid(StoreMetadata.TryParse(json, out var metadata, out var e), metadata, e);
+
+        var error = Assert.Single(errors);
+        Assert.Equal("/uri", error.JsonPointer);
+        Assert.StartsWith("Must be a StoreUri in canonical spelling.", error.Message, StringComparison.Ordinal);
+        Assert.Contains($"'{canonical}'", error.Message, StringComparison.Ordinal);
+        Assert.Contains("%3A", error.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("csp+file:///srv/a:b")]
+    [InlineData("csp+file:///CD:/x")]
+    public void StoreMetadata_OtherColons_HaveNoDriveHint(string uri)
+    {
+        var json = Parse(Store);
+        json["uri"] = uri;
+
+        var errors = Invalid(StoreMetadata.TryParse(json, out var metadata, out var e), metadata, e);
+
+        Assert.Equal("Must be a StoreUri in canonical spelling.", Assert.Single(errors).Message);
+    }
+
     [Fact]
     public void StoreMetadata_ReportsEveryViolationWithRuleAndPointer()
     {

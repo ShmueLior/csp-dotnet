@@ -16,7 +16,8 @@ internal static class ApprovalText
     internal const string ApproveTitle = "let the AI agent read and follow this exact revision";
 
     internal const string NotApproved =
-        "Not approved. The craft content was not returned. Ask the user to review it again if they want to use it.";
+        "Not approved. The craft content was not returned. This is not final: if the user wants to review and approve "
+        + "this craft, call csp_get_craft again with the same craft to show the approval form again.";
 
     internal const string RedirectedInput =
         "review needs an interactive terminal: stdin is redirected. Run it yourself in a terminal.";
