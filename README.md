@@ -11,6 +11,8 @@ A craft is a reusable guide for AI agents (a `CRAFT.md` file plus optional asset
 
 Status: preview (`0.19.0-preview.1`). Package versions follow the spec version: `0.19.0-preview.N` for the preview, `0.19.N` from v1.
 
+![craft-sharing-mcp demo](docs/demo.gif)
+
 ## Install
 
 You need the .NET 8 or later runtime.
