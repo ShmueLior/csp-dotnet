@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+### Added
+
+- `net11.0` target for the `CraftSharingProtocol` library, the `craft-sharing-mcp` tool and the tests, next to `net8.0` and `net10.0`. Builds use the .NET 11 SDK.
+
 ## 0.19.0-preview.1 - 2026-12-19
 
 First public preview.

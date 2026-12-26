@@ -74,7 +74,7 @@ internal static class Program
         // Check the terminal before anything else, so a redirected stdin never reaches the store or the ledger.
         if (services.IsInputRedirected())
         {
-            await error.WriteLineAsync(ApprovalText.RedirectedInput).ConfigureAwait(false);
+            await error.WriteLineAsync(ApprovalText.RedirectedInput.AsMemory(), ct).ConfigureAwait(false);
             return 2;
         }
 
@@ -87,7 +87,7 @@ internal static class Program
         {
             foreach (var message in e.Errors)
             {
-                await error.WriteLineAsync($"config error: {message}").ConfigureAwait(false);
+                await error.WriteLineAsync($"config error: {message}".AsMemory(), ct).ConfigureAwait(false);
             }
 
             return 1;
@@ -105,7 +105,7 @@ internal static class Program
         }
         catch (Exception e) when (e is not OperationCanceledException)
         {
-            await error.WriteLineAsync($"doctor failed: {e.Message}").ConfigureAwait(false);
+            await error.WriteLineAsync($"doctor failed: {e.Message}".AsMemory(), ct).ConfigureAwait(false);
             return 1;
         }
     }
@@ -121,7 +121,7 @@ internal static class Program
         {
             foreach (var message in e.Errors)
             {
-                await error.WriteLineAsync($"config error: {message}").ConfigureAwait(false);
+                await error.WriteLineAsync($"config error: {message}".AsMemory(), ct).ConfigureAwait(false);
             }
 
             return 1;

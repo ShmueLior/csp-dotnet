@@ -111,7 +111,7 @@ internal static class ApprovalText
             }
             else
             {
-                text.Append(rune.ToString());
+                text.Append(rune);
             }
         }
 

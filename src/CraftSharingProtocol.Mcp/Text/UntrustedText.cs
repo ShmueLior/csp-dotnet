@@ -46,7 +46,7 @@ internal static class UntrustedText
                 break;
             }
 
-            builder.Append(rune.ToString());
+            builder.Append(rune);
             count++;
         }
 

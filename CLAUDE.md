@@ -9,13 +9,13 @@ csp-dotnet is a .NET SDK and a read-only MCP server for the Craft Sharing Protoc
 - Work is split into units (C1, C2, ...) on the project board. One unit = one branch = one PR.
 - Before coding, write a short plan in the unit's card.
 - Never merge, create tags or releases, publish to NuGet, change repo visibility, or post anywhere public. Push only your own feature branch.
-- CI must be green on ubuntu-latest, windows-latest and macos-latest, on net8.0 and net10.0, before review.
+- CI must be green on ubuntu-latest, windows-latest and macos-latest, on net8.0, net10.0 and net11.0, before review.
 - Code, comments, commits and PR text are in English, plain and short. Do not use em dashes.
 - Commit messages are short and imperative, for example `Add RFC 8785 canonicalizer`.
 
 ## Build and test
 
-You need the .NET 10 SDK (see `global.json`) and the .NET 8 runtime for the net8.0 tests.
+You need the .NET 11 SDK (see `global.json`) and the .NET 8 and .NET 10 runtimes for the net8.0 and net10.0 tests.
 
 ```bash
 dotnet build -c Release
@@ -67,8 +67,8 @@ Several units may run at the same time (after C1: C2, C4 and C7; after C3: C5 an
 
 ## Self-check before review
 
-- `dotnet test --solution CspDotnet.slnx -c Release` is green on net8.0 and net10.0 with 0 warnings.
+- `dotnet test --solution CspDotnet.slnx -c Release` is green on net8.0, net10.0 and net11.0 with 0 warnings.
 - `unsupported-operations.txt` and `PublicAPI.Unshipped.txt` are updated if needed.
 - `CHANGELOG.md` has a bullet under Unreleased.
-- New tests fail without the change and cover edge cases (both TFMs, Windows and Unix paths where files are involved).
+- New tests fail without the change and cover edge cases (all target frameworks, Windows and Unix paths where files are involved).
 - The PR states which conformance cases now run and the per-operation counts.
