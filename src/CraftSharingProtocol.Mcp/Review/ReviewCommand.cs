@@ -26,19 +26,19 @@ internal static class ReviewCommand
     {
         if (inputRedirected)
         {
-            await error.WriteLineAsync(ApprovalText.RedirectedInput).ConfigureAwait(false);
+            await error.WriteLineAsync(ApprovalText.RedirectedInput.AsMemory(), cancellationToken).ConfigureAwait(false);
             return 2;
         }
 
         if (!CraftUri.TryParse(craftText, out var requested) || !requested.IsPinned)
         {
-            await error.WriteLineAsync($"{UntrustedText.Literal(craftText)} is not a craft URI pinned to a full revision digest.").ConfigureAwait(false);
+            await error.WriteLineAsync($"{UntrustedText.Literal(craftText)} is not a craft URI pinned to a full revision digest.".AsMemory(), cancellationToken).ConfigureAwait(false);
             return 1;
         }
 
         if (!config.Contains(requested.Store))
         {
-            await error.WriteLineAsync($"{UntrustedText.Literal(requested.Store.Value)} is not a configured store.").ConfigureAwait(false);
+            await error.WriteLineAsync($"{UntrustedText.Literal(requested.Store.Value)} is not a configured store.".AsMemory(), cancellationToken).ConfigureAwait(false);
             return 1;
         }
 
@@ -49,45 +49,45 @@ internal static class ReviewCommand
         }
         catch (CraftRefusedException e)
         {
-            await error.WriteLineAsync("Refused by the lifecycle policy. It cannot be approved.").ConfigureAwait(false);
-            await error.WriteLineAsync(ApprovalText.Visible(e.Label)).ConfigureAwait(false);
+            await error.WriteLineAsync("Refused by the lifecycle policy. It cannot be approved.".AsMemory(), cancellationToken).ConfigureAwait(false);
+            await error.WriteLineAsync(ApprovalText.Visible(e.Label).AsMemory(), cancellationToken).ConfigureAwait(false);
             if (e.UntrustedReason is not null)
             {
-                await error.WriteLineAsync(ApprovalText.Visible(Lifecycle.LifecycleLabels.UntrustedReason(e.UntrustedReason))).ConfigureAwait(false);
+                await error.WriteLineAsync(ApprovalText.Visible(Lifecycle.LifecycleLabels.UntrustedReason(e.UntrustedReason)).AsMemory(), cancellationToken).ConfigureAwait(false);
             }
 
             return 1;
         }
         catch (Exception e) when (e is not OperationCanceledException)
         {
-            await error.WriteLineAsync($"The craft could not be read and verified: {ApprovalText.Visible(e.Message)}").ConfigureAwait(false);
+            await error.WriteLineAsync($"The craft could not be read and verified: {ApprovalText.Visible(e.Message)}".AsMemory(), cancellationToken).ConfigureAwait(false);
             return 1;
         }
 
         if (craft.Digest != requested.Revision!.Value || craft.Craft != requested)
         {
-            await error.WriteLineAsync("The store returned a different revision than the one requested.").ConfigureAwait(false);
+            await error.WriteLineAsync("The store returned a different revision than the one requested.".AsMemory(), cancellationToken).ConfigureAwait(false);
             return 1;
         }
 
-        await output.WriteLineAsync(ApprovalText.Review(requested.Store.Value, craft)).ConfigureAwait(false);
+        await output.WriteLineAsync(ApprovalText.Review(requested.Store.Value, craft).AsMemory(), cancellationToken).ConfigureAwait(false);
         if (gate.Find(craft.Digest, ApprovalRecord.GuideScope) is { } existing)
         {
-            await output.WriteLineAsync($"Already approved ({existing.Method}) for {craft.Digest.Value}. Nothing was recorded.").ConfigureAwait(false);
+            await output.WriteLineAsync($"Already approved ({existing.Method}) for {craft.Digest.Value}. Nothing was recorded.".AsMemory(), cancellationToken).ConfigureAwait(false);
             return 0;
         }
 
-        await output.WriteAsync(ApprovalText.CliPrompt(craft.Digest.Value)).ConfigureAwait(false);
+        await output.WriteAsync(ApprovalText.CliPrompt(craft.Digest.Value).AsMemory(), cancellationToken).ConfigureAwait(false);
         await output.FlushAsync(cancellationToken).ConfigureAwait(false);
         var answer = (await input.ReadLineAsync(cancellationToken).ConfigureAwait(false))?.Trim();
         if (!string.Equals(answer, "y", StringComparison.OrdinalIgnoreCase) && !string.Equals(answer, "yes", StringComparison.OrdinalIgnoreCase))
         {
-            await output.WriteLineAsync(ApprovalText.NothingRecorded).ConfigureAwait(false);
+            await output.WriteLineAsync(ApprovalText.NothingRecorded.AsMemory(), cancellationToken).ConfigureAwait(false);
             return 1;
         }
 
         gate.Record(ApprovalRecord.ForGuide(craft.Craft, craft.Digest, ApprovalRecord.CliMethod));
-        await output.WriteLineAsync(ApprovalText.CliApproved(craft.Digest.Value)).ConfigureAwait(false);
+        await output.WriteLineAsync(ApprovalText.CliApproved(craft.Digest.Value).AsMemory(), cancellationToken).ConfigureAwait(false);
         return 0;
     }
 }

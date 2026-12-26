@@ -201,11 +201,11 @@ var craft = store.Fetch(result.Hits[0].Craft.PinnedUri);
 Console.WriteLine(craft.Revision.Body);
 ```
 
-The SDK also has typed identifiers (`StoreUri`, `CraftUri`, `RevisionDigest`), resource models with rule and JSON Pointer errors, RFC 8785 canonical JSON, revision verification, and `StdioCraftStore`, a client for CSP backends that speak JSON-RPC over stdio. The library targets `net8.0` and `net10.0`, is AOT compatible, and depends only on YamlDotNet.
+The SDK also has typed identifiers (`StoreUri`, `CraftUri`, `RevisionDigest`), resource models with rule and JSON Pointer errors, RFC 8785 canonical JSON, revision verification, and `StdioCraftStore`, a client for CSP backends that speak JSON-RPC over stdio. The library targets `net8.0`, `net10.0` and `net11.0`, is AOT compatible, and depends only on YamlDotNet.
 
 ## Build and test
 
-You need the .NET 10 SDK (see `global.json`) and the .NET 8 runtime for the net8.0 tests.
+You need the .NET 11 SDK (see `global.json`) and the .NET 8 and .NET 10 runtimes for the net8.0 and net10.0 tests.
 
 ```bash
 dotnet build -c Release

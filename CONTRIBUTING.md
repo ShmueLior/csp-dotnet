@@ -9,7 +9,7 @@ Thanks for your interest. Issues and pull requests are welcome.
 
 ## Build and test
 
-You need the .NET 10 SDK (see `global.json`) and the .NET 8 runtime for the net8.0 tests.
+You need the .NET 11 SDK (see `global.json`) and the .NET 8 and .NET 10 runtimes for the net8.0 and net10.0 tests.
 
 ```bash
 dotnet build -c Release
@@ -17,7 +17,7 @@ dotnet test --solution CspDotnet.slnx -c Release
 dotnet pack -c Release -o artifacts
 ```
 
-Warnings are errors. CI runs the build and tests on Ubuntu, Windows and macOS, on `net8.0` and `net10.0`, and packs on Ubuntu.
+Warnings are errors. CI runs the build and tests on Ubuntu, Windows and macOS, on `net8.0`, `net10.0` and `net11.0`, and packs on Ubuntu.
 
 On Windows, a deeply nested clone can exceed the 260 character path limit. Clone to a short path such as `C:\src\csp-dotnet`, and run `git config core.longpaths true`.
 
@@ -25,7 +25,7 @@ On Windows, a deeply nested clone can exceed the 260 character path limit. Clone
 
 - One change per pull request, on a branch off `main`.
 - Keep changes small and match the style of nearby code (`.editorconfig` is enforced in the build).
-- Add tests that fail without your change. Cover both target frameworks, and Windows and Unix paths where files are involved.
+- Add tests that fail without your change. Cover all target frameworks, and Windows and Unix paths where files are involved.
 - Public API changes go in `src/CraftSharingProtocol/PublicAPI.Unshipped.txt`. The build lists what is missing.
 - Add a line to `CHANGELOG.md`.
 - Code, comments, commit messages and pull request text are in plain English. Commit messages are short and imperative, for example `Add RFC 8785 canonicalizer`.
