@@ -9,7 +9,7 @@
     A project references a package only when its unit needs it.
   -->
   <ItemGroup Label="SDK runtime (YamlDotNet is the only runtime dependency of the SDK)">
-    <PackageVersion Include="YamlDotNet" Version="18.1.1" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
   <ItemGroup Label="MCP server">
     <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
