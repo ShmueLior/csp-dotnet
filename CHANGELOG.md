@@ -4,9 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.19.0-preview.2 - 2026-12-26
+
 ### Added
 
 - `net11.0` target for the `CraftSharingProtocol` library, the `craft-sharing-mcp` tool and the tests, next to `net8.0` and `net10.0`. Builds use the .NET 11 SDK.
+
+### Fixed
+
+- Updated YamlDotNet from 18.1.1 to 18.1.2 to resolve GHSA-r5w3-c3gf-w53h (NU1903).
 
 ## 0.19.0-preview.1 - 2026-12-19
 

@@ -9,7 +9,7 @@ A craft is a reusable guide for AI agents (a `CRAFT.md` file plus optional asset
 | `CraftSharingProtocol` | SDK library: read, verify and search crafts from CSP stores. |
 | `CraftSharingProtocol.Mcp` | `craft-sharing-mcp`, a read-only MCP server and CLI, shipped as a .NET tool. |
 
-Status: preview (`0.19.0-preview.1`). Package versions follow the spec version: `0.19.0-preview.N` for the preview, `0.19.N` from v1.
+Status: preview (`0.19.0-preview.2`). Package versions follow the spec version: `0.19.0-preview.N` for the preview, `0.19.N` from v1.
 
 ![craft-sharing-mcp demo](docs/demo.gif)
 
